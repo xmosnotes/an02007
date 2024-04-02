@@ -1,5 +1,5 @@
 AN02007: High Frequency QSPI Slave Interfaces
-============================================
+=============================================
 
 :version: 0.0.1
 :maintainer: XMOS
