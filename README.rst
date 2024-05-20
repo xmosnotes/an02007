@@ -1,17 +1,17 @@
-AN02007: High Frequency QSPI Slave Interfaces
-=============================================
+AN02007: Calculating Cyclic Redundancy Checks (CRC) on XCORE
+============================================================
 
 :version: 0.0.1
 :maintainer: XMOS
 :scope: Example
-:description: This note explains how to create high frequency QSPI slave interfaces.
+:description: This note explains how to calculate a CRC
 :keywords: QSPI, I/O
 :hardware: 
 
 Overview
 --------
 
-This note explains how to create high frequency QSPI slave interfaces.
+This note explains how to calculate a CRC
 
 Key Features
 ------------
