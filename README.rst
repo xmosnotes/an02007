@@ -74,6 +74,7 @@ Note that not all are avaliable on all archiectures.
 
 The implementation can be generalised by the following C code:
 .. code-block:: c
+
   uint32_t crc_xcore(uint32_t crc, uint32_t data, uint32_t poly, unsigned bit_count){
       for(int i=0;i<bit_count;i++){
         if(crc&1)
@@ -119,6 +120,7 @@ Example - Ethernet
 The Ethernet 801.22 standard specifies how the CRC, or Frame Check Sequence, should be calculated. In summary, the first 32 bits ingested following the preamble should be inverted, this is equlivent to the initial value of the CRC being set to 0xffffffff. The remaining data should be ingested as normal, finally, the final xor should be 0xffffffff.
 
 .. code-block:: c
+
   uint32_t crc32(uint32_t len, uint8_t *buf, uint32_t init, uint32_t final_xor){
       uint32_t val, crc = init;
       while(len--){
@@ -132,6 +134,7 @@ The Ethernet 801.22 standard specifies how the CRC, or Frame Check Sequence, sho
 
 Therefore, the CRC for an ethernet frame would be computed by the following:
 .. code-block:: c
+
   uint8_t data[];
   uint32_t ethernet_crc = 
     crc32(sizeof(data), data, 0xffffffff, 0xffffffff);
@@ -141,6 +144,7 @@ The returned value `ethernet_crc` would be appended to the frame in the case of 
 In order to implement this efficiently with the XMOS instruction set a few optimisations may be incorporated. Below is the pseudo assembly for implementing a ethernet transmit using the XMOS CRC instruction set. Data needs to be fetched from somewhere, i.e. input from a channel or loaded from memory, then ingested into the CRC. After all data has been transmitted the FCS is complete and need to be transmitted also.
 
 .. code-block:: c
+
   set crc, 0
 
   fetch data              // get the data 
@@ -159,6 +163,7 @@ In order to implement this efficiently with the XMOS instruction set a few optim
 
 Convinently the finalisation of the crc is a single crc32 of `0xffffffff` which can be made with a MKMSK instruction.
 As an optimisation we can remove the initialisation of the crc register to zero and the first crc32 instruction. As the first crc is always with zero, we can simply replace it with a NOT instruction:
+
 .. code-block:: c
   fetch data              // get the data 
   not crc, data           // init to data inverted
@@ -176,6 +181,7 @@ As an optimisation we can remove the initialisation of the crc register to zero 
 Here is the optimised XMOS pseudo assembly for implementing a ethernet reciever using the XMOS CRC instruction set. In the recieve case the crc is initialised to a magic number such that the resulting correct data sequence will produce a `0xffffffff` output crc. Such an output is trivial to branch against.
 
 .. code-block:: c
+
   crc = magic             // initialise the crc to a magic number
 
   data_loop:
@@ -188,6 +194,7 @@ Here is the optimised XMOS pseudo assembly for implementing a ethernet reciever 
 The magic number can be computed by ... . This is achieved by running:
 
 .. code-block:: c
+
   uint32_t make_magic_number(uint32_t poly)
   {
     // Run CRC in reverse, i.e. compute value of data[0] needed to 
@@ -211,6 +218,7 @@ Using the CRC instructions with fewer than 32 input bits
 The CRC32 instruction ingests 32 bits, producing a new CRC. There is a CRC8 instruction for the special case of ingesting a single byte. When there is the need to ingest fewer than 32 bits the CRC32 can still be used if the input is preprocessed first. By shifting the CRC and the data before the CRC32 instruction we can use it to ingest any number of input bits up to 32. 
 
 .. code-block:: c
+
   shifted_crc  = crc << (32 - n)                   = | crc [31-n : 0] |       0          | 
   shifted_data  = crc >> n | (data << (32 - n))    = | data[31-n : 0] | crc[31 : 31 - n] |
 
@@ -218,6 +226,7 @@ The CRC32 instruction ingests 32 bits, producing a new CRC. There is a CRC8 inst
 The ``crcn`` function defined below uses the CRC32 instruction to compute a new ``crc`` given a ``polynomial``, a current ``crc`` and ``n`` input bits store in the least significant bits of ``data``::
 
 .. code-block:: c
+
   uint32_t crcn(uint32_t crc, uint32_t data, uint32_t poly, unsigned n)
   {
     if (n < 32){ //branch due to shift right of 32 undefined in C
@@ -229,11 +238,12 @@ The ``crcn`` function defined below uses the CRC32 instruction to compute a new 
     }
   }
 
-
 The first ``(32 - n)`` steps of the CRC instruction undo the shifting(above) of the crc and the data, thus aligning the data dn crc appoporiatly but now the instruction has only ``n`` bits left to ingest. The final ``n`` steps of the CRC instruction compute the desired number of CRC steps over the ``n`` input bits. 
 
 The ``crcn`` function can be further optimized by noticing that the MACCU instruction can be used to replace some of the shifts::
+  
 .. code-block:: c
+
   uint32_t crcn(uint32_t crc, uint32_t data, uint32_t poly, unsigned n)
   {
     unsigned shift = 32 - n;
