@@ -184,26 +184,18 @@ void test_sub_32_poly(){
   for (int i=0;i<length;i++)
     data[i] = rand();
 
-  // As per the spec the CRC should be initialised with 0xffffffff
-  // and should end with an xor with 0xffffffff.
   uint8_t spec_crc = crc8(sizeof(data), data,  0, 0);
 
-  printf("%02x\n",spec_crc ); //this is correct
+  //The CRC32 instruction
+  uint32_t residual = 0;
+  for(int i=0;i<sizeof(data);i++)
+      residual = crc8_asm(residual, ((uint8_t*)data)[i], CRC8_POLY);
+  for(int i=0;i<4;i++)
+    residual = crc8_asm(residual, 0, CRC8_POLY);
 
-  // //The CRC32 instruction
-  // uint32_t residual = 0;
-  // // residual = crc32_asm(residual, ~(((uint32_t*)data)[0]), ETHERNET_POLY);
-  // residual = ~data[0];
-  // for(int i=1;i<sizeof(data);i++)
-  //     residual = crc8_asm(residual, ((uint8_t*)data)[i], CRC8_POLY);
-  // residual = crc8_asm(residual, ~0, CRC8_POLY);
+  uint8_t xmos_crc = residual;
 
-  // residual = crc8_asm(residual, 0, CRC8_POLY);
-  // residual = crc8_asm(residual, 0, CRC8_POLY);
-  // uint8_t xmos_crc = crc8_asm(residual, 0, CRC8_POLY);
-
-  // printf("%02x\n",xmos_crc );
-  // assert(spec_crc == xmos_crc);
+  assert(spec_crc == xmos_crc);
 }
 
 int main(){
