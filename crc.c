@@ -65,7 +65,7 @@ uint32_t crcn(uint32_t crc, uint32_t data, uint32_t poly, unsigned n)
 uint32_t crc32_rev(uint32_t data, uint32_t crc, uint32_t poly)
 {
   assert(poly >> 31); // Only works if the most significant bit of poly is set.
-  crc = bitrev(crc) ^ bitrev(data);;
+  crc = bitrev(crc^data);;
   crc = crc32_asm(crc, 0, bitrev((poly << 1) | 1));
   return bitrev(crc);
 }

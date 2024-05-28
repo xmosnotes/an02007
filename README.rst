@@ -61,6 +61,40 @@ The code shown in this appnote will follow a consistant convention:
   * C functions that illustrate the behaviour of an XMOS ISA assembly instruction will have the suffix ``_asm``. 
   * 
 
+Standard Form of a CRC
+----------------------
+Upon searching for a CRC implementation one is likely to come across the following implmentation, or one very similar:
+
+.. code-block:: c
+
+  uint32_t crc32(uint32_t len, uint8_t *data, uint32_t init, uint32_t final_xor){
+      uint32_t val, crc = init;
+      while(len--){
+          val = (crc^*data++)&0xff;
+          for(int i=0; i < 8; i++)
+              val = val & 1 ? (val>>1)^POLY : val>>1;
+          crc = val^crc>>8;
+      }
+      return crc^final_xor;
+  }
+
+In the implementation above the data is consumed byte-wise but with a trivial transformation it could be adjusted to consume any number of bits. Of note here is that the ``data`` is inserted at the left most end of the shift register, ``crc``. 
+
+You may also find the:
+
+.. code-block:: c
+
+  for(int i=0; i < 8; i++)
+      val = val & 1 ? (val>>1)^POLY : val>>1;
+
+replaced with:
+
+.. code-block:: c
+
+  val = precomputed_look_up_table_256(val);
+
+This is a further optimised version, as the reader might observe that the resulting ``val`` depends soley on the 8 bit initial ``val`` and thus can be precomputed.
+
 
 The XMOS CRC Instructions
 -------------------------
@@ -103,6 +137,11 @@ where `data`, `crc` and `poly` from the C implementation match to `d`, `x`, and 
 
 Usage of CRC Instructions
 -------------------------
+The key difference between the standard form and the XMOS instructions is the point of insertion into the shift register. In the XMOS implementations the data is inserted at the right most end of the shift register with the bit exiting on the left determining if the polynomial xor should be applied. In the standard form, otherwise known as the DIRECT TABLE ALGORITHM, the data is inserted at the left most end. This difference manifests as the standard form XORing every bit of inserted data into the crc as it is ingested and the XMOS implementation running 32 bits behind. 
+
+.. image:: poly_crc.png
+   :scale: 50 %
+   :align: center
 
 
 Data Bit Ordering
@@ -118,19 +157,6 @@ The XMOS CRC instructions use a reversed representation of the polynomial. This 
 Example - Ethernet
 ------------------
 The Ethernet 801.22 standard specifies how the CRC, or Frame Check Sequence, should be calculated. In summary, the first 32 bits ingested following the preamble should be inverted, this is equlivent to the initial value of the CRC being set to 0xffffffff. The remaining data should be ingested as normal, finally, the final xor should be 0xffffffff.
-
-.. code-block:: c
-
-  uint32_t crc32(uint32_t len, uint8_t *buf, uint32_t init, uint32_t final_xor){
-      uint32_t val, crc = init;
-      while(len--){
-          val = (crc^*buf++)&0xff;
-          for(int i=0; i < 8; i++)
-              val = val & 1 ? (val>>1)^POLY : val>>1;
-          crc = val^crc>>8;
-      }
-      return crc^final_xor;
-  }
 
 Therefore, the CRC for an ethernet frame would be computed by the following:
 
