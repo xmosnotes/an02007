@@ -5,10 +5,6 @@
 #include <assert.h>
 #include <time.h>
 
-#define ETHERNET_POLY 0xEDB88320
-#define ETHERNET_INITIAL_VALUE 0xffffffff
-#define ETHERNET_FINAL_XOR 0xffffffff
-
 uint32_t bitrev(uint32_t x) {
     x = (((x & 0xaaaaaaaa) >> 1) | ((x & 0x55555555) << 1));
     x = (((x & 0xcccccccc) >> 2) | ((x & 0x33333333) << 2));
@@ -17,13 +13,14 @@ uint32_t bitrev(uint32_t x) {
     return((x >> 16) | (x << 16));
 }
 
-uint32_t crc32(uint32_t len, uint8_t *buf, uint32_t init, uint32_t final_xor){
+uint32_t crc32_ref(uint32_t len, uint8_t *buf, uint32_t init, 
+                    uint32_t final_xor, uint32_t poly){
     uint32_t val, crc = init;
     while(len--){
         val = (crc^*buf++)&0xff;
         for(int i=0; i < 8; i++)
-            val = val & 1 ? (val>>1)^ETHERNET_POLY : val>>1;
-        crc = val^crc>>8;
+            val = val & 1 ? (val>>1)^poly : val>>1;
+        crc = val^(crc>>8);
     }
     return crc^final_xor;
 }
@@ -94,6 +91,10 @@ void check_magic_number(uint32_t poly, uint32_t magic)
   assert(crc == 0);
 }
 
+#define ETHERNET_POLY 0xEDB88320
+#define ETHERNET_INITIAL_VALUE 0xffffffff
+#define ETHERNET_FINAL_XOR 0xffffffff
+
 void test_ethernet_rx(){
 
   const unsigned int length = 20;
@@ -103,12 +104,12 @@ void test_ethernet_rx(){
 
   //Generate the CRC of 00 00 00 00 from the spec.
   uint8_t zero[4] = {0, 0, 0, 0};
-  uint32_t zero_crc = crc32(sizeof(zero), zero, 
-    ETHERNET_INITIAL_VALUE, ETHERNET_FINAL_XOR);
+  uint32_t zero_crc = crc32_ref(sizeof(zero), zero, 
+    ETHERNET_INITIAL_VALUE, ETHERNET_FINAL_XOR, ETHERNET_POLY);
 
   // Ingest all the data
-  uint32_t crc = crc32(sizeof(data), data, 
-    ETHERNET_INITIAL_VALUE, ETHERNET_FINAL_XOR); 
+  uint32_t crc = crc32_ref(sizeof(data), data, 
+    ETHERNET_INITIAL_VALUE, ETHERNET_FINAL_XOR, ETHERNET_POLY); 
   // This CRC must be appended to the frame. 
 
   //Create a new frame as it would be recieved
@@ -117,8 +118,8 @@ void test_ethernet_rx(){
   memcpy(data_with_crc+sizeof(data), (uint8_t*)&crc, sizeof(crc));
 
   // Verify that the crc we computed is correct
-  uint32_t crc_spec = crc32(sizeof(data_with_crc), data_with_crc, 
-    ETHERNET_INITIAL_VALUE, ETHERNET_FINAL_XOR);   
+  uint32_t crc_spec = crc32_ref(sizeof(data_with_crc), data_with_crc, 
+    ETHERNET_INITIAL_VALUE, ETHERNET_FINAL_XOR, ETHERNET_POLY);   
   // To be correct the CRC over all the data plus the appened CRC should 
   // be equal to the CRC of 4 bytes of zeros.
   assert(crc_spec == zero_crc);
@@ -139,18 +140,20 @@ void test_ethernet_tx(){
   for (int i=0;i<length;i++)
     data[i] = rand();
 
+  uint32_t init = ETHERNET_INITIAL_VALUE;
+  uint32_t final_xor = ETHERNET_FINAL_XOR;
+
   // As per the spec the CRC should be initialised with 0xffffffff
   // and should end with an xor with 0xffffffff.
-  uint32_t specification_crc = crc32(sizeof(data), data, 
-    ETHERNET_INITIAL_VALUE, ETHERNET_FINAL_XOR);
+  uint32_t specification_crc = crc32_ref(sizeof(data), data, 
+    init, final_xor, ETHERNET_POLY);
 
-  //The CRC32 instruction
-  uint32_t residual = 0;
-  // residual = crc32_asm(residual, ~(((uint32_t*)data)[0]), ETHERNET_POLY);
-  residual = ~(((uint32_t*)data)[0]);
+  //The XMOS CRC32 instruction
+  uint32_t xmos_crc = init^(((uint32_t*)data)[0]);
   for(int i=1;i<sizeof(data)/sizeof(uint32_t);i++)
-      residual = crc32_asm(residual, ((uint32_t*)data)[i], ETHERNET_POLY);
-  uint32_t xmos_crc = crc32_asm(residual, ~0, ETHERNET_POLY);
+      xmos_crc = crc32_asm(xmos_crc, ((uint32_t*)data)[i], ETHERNET_POLY);
+  xmos_crc = crc32_asm(xmos_crc, final_xor, ETHERNET_POLY);
+
   assert(specification_crc == xmos_crc);
 
 }
@@ -164,36 +167,45 @@ void test_crcn(){
   }
 }
 
-#define CRC8_POLY 0x9C
-
-uint32_t crc8(uint32_t len, uint8_t *buf, uint32_t init, uint32_t final_xor){
-    uint32_t val, crc = init;
-    while(len--){
-        val = (crc^*buf++)&0xff;
-        for(int i=0; i < 8; i++)
-            val = val & 1 ? (val>>1)^CRC8_POLY : val>>1;
-        crc = val^crc>>8;
-    }
-    return crc^final_xor;
-}
-
-void test_sub_32_poly(){
-
+void test_8bit_poly(){
+  const uint32_t poly = 0x9C; //CRC-8-DARC 
   const unsigned int length = 4*5;
   uint8_t data[length];
   for (int i=0;i<length;i++)
     data[i] = rand();
 
-  uint8_t spec_crc = crc8(sizeof(data), data,  0, 0);
+  uint8_t spec_crc = crc32_ref(sizeof(data), data,  0, 0, poly);
 
   //The CRC32 instruction
-  uint32_t residual = 0;
-  for(int i=0;i<sizeof(data);i++)
-      residual = crc8_asm(residual, ((uint8_t*)data)[i], CRC8_POLY);
-  for(int i=0;i<4;i++)
-    residual = crc8_asm(residual, 0, CRC8_POLY);
+  uint32_t xmos_crc = 0;
+  for(int i=0;i<sizeof(data);i++){
+    //crc8_asm consumes one byte at a time
+    xmos_crc = crc8_asm(xmos_crc, data[i], poly); 
+  }
 
-  uint8_t xmos_crc = residual;
+  xmos_crc = crc32_asm(xmos_crc, 0, poly);
+
+  assert(spec_crc == xmos_crc);
+}
+
+
+void test_7bit_poly(){
+  const uint32_t poly = 0x48; //CRC-7
+  const unsigned int length = 4*5;
+  uint8_t data[length];
+  for (int i=0;i<length;i++)
+    data[i] = rand();
+
+  uint8_t spec_crc = crc32_ref(sizeof(data), data,  0, 0, poly);
+
+  //The CRC32 instruction
+  uint32_t xmos_crc = 0;
+  for(int i=0;i<sizeof(data);i++){
+    //crc8_asm consumes one byte at a time
+    xmos_crc = crc8_asm(xmos_crc, data[i], poly); 
+  }
+
+  xmos_crc = crc32_asm(xmos_crc, 0, poly);
 
   assert(spec_crc == xmos_crc);
 }
@@ -202,7 +214,8 @@ int main(){
   srand ( time(NULL) );
   for(int i=0;i<16;i++){
     test_crcn();
-    test_sub_32_poly();
+    test_8bit_poly();
+    test_7bit_poly();
     test_ethernet_rx();
     test_ethernet_tx();
   }
