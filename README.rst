@@ -219,14 +219,12 @@ Here is the optimised XMOS pseudo assembly for implementing a ethernet reciever 
   //check that crc is 0xffffffff
 
 
-The magic number can be computed by ... . This is achieved by running:
+The magic number can be computed by running the crc in reverse with the data required to make the crc be as if it were initialised to the ``initial_crc`` . This is achieved by running:
 
 .. code-block:: c
 
   uint32_t make_magic_number(uint32_t poly)
   {
-    // Run CRC in reverse, i.e. compute value of data[0] needed to 
-    // make the CRC of the array 0.
     uint32_t data[2] = {0, ~0};
     uint32_t crc = 0;
     for (int i = ARRAY_SIZE(data) - 1; i > 0; i--)
@@ -234,6 +232,7 @@ The magic number can be computed by ... . This is achieved by running:
     return crc;
   }
 
+This allows the CRC to be computed such that at the end of the ingestion of all the data the crc, in correct, should be in the state of ``final_xor_value``.
 
 Using the CRC instructions with fewer than 32 input bits
 --------------------------------------------------------

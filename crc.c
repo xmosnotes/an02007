@@ -72,8 +72,6 @@ uint32_t crc32_rev(uint32_t data, uint32_t crc, uint32_t poly)
 
 uint32_t make_magic_number(uint32_t poly)
 {
-  // Run CRC in reverse, i.e. compute value of data[0] needed to 
-  // make the CRC of the array 0.
   uint32_t data[2] = {0, ~0};
   uint32_t crc = 0;
   for (int i = ARRAY_SIZE(data) - 1; i > 0; i--)
