@@ -317,6 +317,7 @@ as there is 16 bits of zeroes in the polynomials. All these equivalences!]]
 Helpful Links
 -------------
 
-.. [CRCcalc] *CRC Calculator* https://crccalc.com
-.. [wikipedia-CRC] *CRC pages on Wikipedia* http://en.wikipedia.org/wiki/Cyclic_redundancy_check
+* *CRC Calculator* https://crccalc.com
+
+* *CRC pages on Wikipedia* http://en.wikipedia.org/wiki/Cyclic_redundancy_check
 
