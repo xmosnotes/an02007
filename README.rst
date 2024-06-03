@@ -5,7 +5,7 @@ AN02007: Calculating Cyclic Redundancy Checks (CRC) on XCORE
 :maintainer: XMOS
 :scope: Example
 :description: This note explains how to calculate a CRC
-:keywords: QSPI, I/O, Ethernet, CRC
+:keywords: CRC
 :hardware: 
 
 Overview
@@ -16,7 +16,7 @@ This note explains how to calculate a CRC and how to do it using the XMOS ISA.
 Key Features
 ------------
 
-  * High frequency QSPI
+  * CRC computations
 
 Known Issues
 ------------
