@@ -41,9 +41,9 @@
      inkscape:window-height="736"
      id="namedview974"
      showgrid="false"
-     inkscape:zoom="0.73031863"
-     inkscape:cx="279.51781"
-     inkscape:cy="360.59376"
+     inkscape:zoom="1.2449439"
+     inkscape:cx="343.88012"
+     inkscape:cy="581.20235"
      inkscape:window-x="0"
      inkscape:window-y="25"
      inkscape:window-maximized="0"
@@ -59,7 +59,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect12"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g18">
@@ -113,7 +113,7 @@
      pointer-events="all"
      id="path24" />
   <g
-     transform="translate(-0.5,-0.5)"
+     transform="translate(-0.5,-8.5)"
      id="g30">
     <switch
        id="switch28">
@@ -152,7 +152,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect32"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g38">
@@ -193,7 +193,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect40"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g46">
@@ -415,7 +415,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect86"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g92">
@@ -456,7 +456,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect94"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g100">
@@ -497,7 +497,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect102"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g108">
@@ -559,7 +559,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect116"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g122">
@@ -600,7 +600,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect124"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g130">
@@ -641,7 +641,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect132"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g138">
@@ -682,7 +682,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect140"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g146">
@@ -744,7 +744,7 @@
      stroke="#b85450"
      pointer-events="all"
      id="rect154"
-     style="fill:#44bbf1;stroke:#1399db" />
+     style="fill:#44bbf1;stroke:#1399db;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g160">
@@ -785,7 +785,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect162"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g168">
@@ -826,7 +826,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect170"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g176">
@@ -867,7 +867,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect178"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g184">
@@ -908,7 +908,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect186"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g192">
@@ -1012,7 +1012,7 @@
      stroke="#b85450"
      pointer-events="all"
      id="rect212"
-     style="fill:#44bbf1;stroke:#1399db" />
+     style="fill:#44bbf1;stroke:#1399db;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g218">
@@ -1053,7 +1053,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect220"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g226">
@@ -1094,7 +1094,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect228"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g234">
@@ -1135,7 +1135,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect236"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g242">
@@ -1176,7 +1176,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect244"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g250">
@@ -1238,7 +1238,7 @@
      stroke="#b85450"
      pointer-events="all"
      id="rect258"
-     style="fill:#44bbf1;stroke:#1399db" />
+     style="fill:#44bbf1;stroke:#1399db;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g264">
@@ -1279,7 +1279,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect266"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g272">
@@ -1320,7 +1320,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect274"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g280">
@@ -1361,7 +1361,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect282"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g288">
@@ -1402,7 +1402,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect290"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g296">
@@ -1483,7 +1483,7 @@
      stroke-miterlimit="10"
      pointer-events="all"
      id="path310"
-     style="stroke:#99da07" />
+     style="stroke:#99da07;" />
   <rect
      x="255"
      y="700"
@@ -1493,7 +1493,7 @@
      stroke="#b85450"
      pointer-events="all"
      id="rect312"
-     style="fill:#44bbf1;stroke:#1399db" />
+     style="fill:#44bbf1;stroke:#1399db;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g318">
@@ -1534,7 +1534,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect320"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g326">
@@ -1575,7 +1575,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect328"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g334">
@@ -1616,7 +1616,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect336"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g342">
@@ -1657,7 +1657,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect344"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g350">
@@ -1733,7 +1733,7 @@
      stroke="#b85450"
      pointer-events="all"
      id="rect362"
-     style="fill:#44bbf1;stroke:#1399db" />
+     style="fill:#44bbf1;stroke:#1399db;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g368">
@@ -1894,7 +1894,7 @@
      stroke="#b85450"
      pointer-events="all"
      id="rect394"
-     style="fill:#44bbf1;stroke:#1399db" />
+     style="fill:#44bbf1;stroke:#1399db;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g400">
@@ -1935,7 +1935,7 @@
      stroke="#b85450"
      pointer-events="all"
      id="rect402"
-     style="fill:#44bbf1;stroke:#1399db" />
+     style="fill:#44bbf1;stroke:#1399db;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g408">
@@ -2030,7 +2030,7 @@
      stroke="#b85450"
      pointer-events="all"
      id="rect422"
-     style="fill:#44bbf1;stroke:#1399db" />
+     style="fill:#44bbf1;stroke:#1399db;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g428">
@@ -2423,7 +2423,7 @@
      stroke="#b85450"
      pointer-events="all"
      id="rect510"
-     style="fill:#44bbf1;stroke:#1399db" />
+     style="fill:#44bbf1;stroke:#1399db;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g516">
@@ -2590,7 +2590,7 @@
      pointer-events="all"
      id="path544" />
   <g
-     transform="translate(-0.5,-0.5)"
+     transform="translate(-0.5,-6.5)"
      id="g550">
     <switch
        id="switch548">
@@ -2690,7 +2690,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect566"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g572">
@@ -2897,7 +2897,7 @@
      pointer-events="all"
      id="path608" />
   <g
-     transform="translate(-0.5,-0.5)"
+     transform="translate(-0.5,-2.5)"
      id="g614">
     <switch
        id="switch612">
@@ -3270,7 +3270,7 @@
      stroke="#b85450"
      pointer-events="all"
      id="rect684"
-     style="fill:#44bbf1;stroke:#1399db" />
+     style="fill:#44bbf1;stroke:#1399db;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g690">
@@ -3391,7 +3391,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect708"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g714">
@@ -3438,7 +3438,7 @@
      pointer-events="all"
      id="path718" />
   <g
-     transform="translate(-0.5,-0.5)"
+     transform="translate(-0.5,-6.5)"
      id="g724">
     <switch
        id="switch722">
@@ -3538,7 +3538,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect740"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g746">
@@ -3673,7 +3673,7 @@
      stroke="#b85450"
      pointer-events="all"
      id="rect768"
-     style="fill:#44bbf1;stroke:#1399db" />
+     style="fill:#44bbf1;stroke:#1399db;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g774">
@@ -3754,7 +3754,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect784"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g790">
@@ -3795,7 +3795,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect792"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g798">
@@ -3842,7 +3842,7 @@
      pointer-events="all"
      id="path802" />
   <g
-     transform="translate(-0.5,-0.5)"
+     transform="translate(-0.5,-6.5)"
      id="g808">
     <switch
        id="switch806">
@@ -3942,7 +3942,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect824"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g830">
@@ -4077,7 +4077,7 @@
      stroke="#b85450"
      pointer-events="all"
      id="rect852"
-     style="fill:#44bbf1;stroke:#1399db" />
+     style="fill:#44bbf1;stroke:#1399db;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g858">
@@ -4118,7 +4118,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect860"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g866">
@@ -4159,7 +4159,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect868"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g874">
@@ -4200,7 +4200,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect876"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g882">
@@ -4247,7 +4247,7 @@
      pointer-events="all"
      id="path886" />
   <g
-     transform="translate(-0.5,-0.5)"
+     transform="translate(-0.5,-6.5)"
      id="g892">
     <switch
        id="switch890">
@@ -4347,7 +4347,7 @@
      stroke="#82b366"
      pointer-events="all"
      id="rect908"
-     style="fill:#b8e720;stroke:#99da07" />
+     style="fill:#b8e720;stroke:#99da07;" />
   <g
      transform="translate(-0.5,-0.5)"
      id="g914">

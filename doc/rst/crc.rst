@@ -149,7 +149,7 @@ data into the crc as it is ingested and the XMOS implementation running "32
 bits behind".
 
 .. figure:: images/poly_crc.*
-   :scale: 50 %
+   :width: 60%
    :align: center
 
    CRC creation
