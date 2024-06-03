@@ -148,7 +148,7 @@ This difference manifests as the standard form XORing every bit of inserted
 data into the crc as it is ingested and the XMOS implementation running "32
 bits behind".
 
-.. figure:: images/poly_crc.*
+.. figure:: images/poly_crc.svg
    :scale: 50 %
    :align: center
 
