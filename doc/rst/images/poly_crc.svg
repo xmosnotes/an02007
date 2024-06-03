@@ -25,6 +25,7 @@
         <dc:format>image/svg+xml</dc:format>
         <dc:type
            rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
       </cc:Work>
     </rdf:RDF>
   </metadata>
@@ -41,15 +42,115 @@
      inkscape:window-height="736"
      id="namedview974"
      showgrid="false"
-     inkscape:zoom="1.2449439"
-     inkscape:cx="343.88012"
-     inkscape:cy="581.20235"
-     inkscape:window-x="0"
+     inkscape:zoom="0.88030826"
+     inkscape:cx="464.1872"
+     inkscape:cy="565.65785"
+     inkscape:window-x="199"
      inkscape:window-y="25"
      inkscape:window-maximized="0"
      inkscape:current-layer="svg972" />
   <defs
      id="defs10" />
+  <rect
+     x="570"
+     y="520"
+     width="40"
+     height="40"
+     fill="#ffffff"
+     stroke="#000000"
+     pointer-events="all"
+     id="rect1553"
+     ry="16.471502"
+     rx="16.471502" />
+  <g
+     id="g1559"
+     transform="translate(0,360)">
+    <path
+       d="m 610,220 c 14.96912,-10.1943 32.15767,-31.01659 6.37,-30.08"
+       fill="none"
+       stroke="#000000"
+       stroke-miterlimit="10"
+       pointer-events="stroke"
+       id="path1555"
+       sodipodi:nodetypes="cc" />
+    <path
+       d="m 611.12,189.99 6.95,-3.6 -1.7,3.53 1.79,3.47 z"
+       fill="#000000"
+       stroke="#000000"
+       stroke-miterlimit="10"
+       pointer-events="all"
+       id="path1557" />
+  </g>
+  <rect
+     x="570"
+     y="400"
+     width="40"
+     height="40"
+     fill="#ffffff"
+     stroke="#000000"
+     pointer-events="all"
+     id="rect1545"
+     ry="16.471502"
+     rx="16.471502" />
+  <g
+     id="g1551"
+     transform="translate(0,240)">
+    <path
+       d="m 610,220 c 14.96912,-10.1943 32.15767,-31.01659 6.37,-30.08"
+       fill="none"
+       stroke="#000000"
+       stroke-miterlimit="10"
+       pointer-events="stroke"
+       id="path1547"
+       sodipodi:nodetypes="cc" />
+    <path
+       d="m 611.12,189.99 6.95,-3.6 -1.7,3.53 1.79,3.47 z"
+       fill="#000000"
+       stroke="#000000"
+       stroke-miterlimit="10"
+       pointer-events="all"
+       id="path1549" />
+  </g>
+  <rect
+     x="570"
+     y="280"
+     width="40"
+     height="40"
+     fill="#ffffff"
+     stroke="#000000"
+     pointer-events="all"
+     id="rect1537"
+     ry="16.471502"
+     rx="16.471502" />
+  <g
+     id="g1543"
+     transform="translate(0,120)">
+    <path
+       d="m 610,220 c 14.96912,-10.1943 32.15767,-31.01659 6.37,-30.08"
+       fill="none"
+       stroke="#000000"
+       stroke-miterlimit="10"
+       pointer-events="stroke"
+       id="path1539"
+       sodipodi:nodetypes="cc" />
+    <path
+       d="m 611.12,189.99 6.95,-3.6 -1.7,3.53 1.79,3.47 z"
+       fill="#000000"
+       stroke="#000000"
+       stroke-miterlimit="10"
+       pointer-events="all"
+       id="path1541" />
+  </g>
+  <rect
+     x="570"
+     y="160"
+     width="40"
+     height="40"
+     fill="#ffffff"
+     stroke="#000000"
+     pointer-events="all"
+     id="rect1515"
+     ry="16.471502" />
   <rect
      x="85"
      y="130"
@@ -2611,17 +2712,25 @@
         </xhtml:div>
       </foreignObject>
       <text
-         x="520"
+         x="508"
          y="184"
          fill="#000000"
          font-family="Helvetica"
          font-size="11px"
          text-anchor="middle"
-         id="text546">if true then xor poly</text>
+         id="text546">if not equal then xor poly</text>
+      <text
+         x="508"
+         y="304"
+         fill="#000000"
+         font-family="Helvetica"
+         font-size="11px"
+         text-anchor="middle"
+         id="text1489">if not equal then xor poly</text>
     </switch>
   </g>
   <rect
-     x="570"
+     x="636"
      y="160"
      width="40"
      height="40"
@@ -2629,37 +2738,6 @@
      stroke="#000000"
      pointer-events="all"
      id="rect552" />
-  <g
-     transform="translate(-0.5,-0.5)"
-     id="g558">
-    <switch
-       id="switch556">
-      <foreignObject
-         pointer-events="none"
-         width="100%"
-         height="100%"
-         requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"
-         style="overflow: visible; text-align: left;">
-        <xhtml:div
-           style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 38px; height: 1px; padding-top: 180px; margin-left: 571px;">
-          <xhtml:div
-             data-drawio-colors="color: rgb(0, 0, 0); "
-             style="box-sizing: border-box; font-size: 0px; text-align: center;">
-            <xhtml:div
-               style="display: inline-block; font-size: 12px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: all; white-space: normal; overflow-wrap: normal;">0</xhtml:div>
-          </xhtml:div>
-        </xhtml:div>
-      </foreignObject>
-      <text
-         x="590"
-         y="184"
-         fill="#000000"
-         font-family="Helvetica"
-         font-size="12px"
-         text-anchor="middle"
-         id="text554">0</text>
-    </switch>
-  </g>
   <path
      d="M 400,200 H 560"
      fill="none"
@@ -3168,7 +3246,7 @@
     </switch>
   </g>
   <rect
-     x="640"
+     x="630"
      y="165"
      width="50"
      height="30"
@@ -3177,7 +3255,7 @@
      pointer-events="all"
      id="rect664" />
   <g
-     transform="translate(-0.5,-0.5)"
+     transform="translate(-10.5,-0.5)"
      id="g670">
     <switch
        id="switch668">
@@ -3231,7 +3309,7 @@
      pointer-events="all"
      id="rect676" />
   <g
-     transform="translate(-0.5,-0.5)"
+     transform="translate(-0.5,-26.5)"
      id="g682">
     <switch
        id="switch680">
@@ -3437,39 +3515,8 @@
      stroke-miterlimit="10"
      pointer-events="all"
      id="path718" />
-  <g
-     transform="translate(-0.5,-6.5)"
-     id="g724">
-    <switch
-       id="switch722">
-      <foreignObject
-         pointer-events="none"
-         width="100%"
-         height="100%"
-         requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"
-         style="overflow: visible; text-align: left;">
-        <xhtml:div
-           style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 1px; height: 1px; padding-top: 300px; margin-left: 520px;">
-          <xhtml:div
-             data-drawio-colors="color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); "
-             style="box-sizing: border-box; font-size: 0px; text-align: center;">
-            <xhtml:div
-               style="display: inline-block; font-size: 11px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: all; background-color: rgb(255, 255, 255); white-space: nowrap;">if true then xor poly</xhtml:div>
-          </xhtml:div>
-        </xhtml:div>
-      </foreignObject>
-      <text
-         x="520"
-         y="303"
-         fill="#000000"
-         font-family="Helvetica"
-         font-size="11px"
-         text-anchor="middle"
-         id="text720">if true then xor poly</text>
-    </switch>
-  </g>
   <rect
-     x="570"
+     x="636"
      y="279"
      width="40"
      height="40"
@@ -3477,37 +3524,6 @@
      stroke="#000000"
      pointer-events="all"
      id="rect726" />
-  <g
-     transform="translate(-0.5,-0.5)"
-     id="g732">
-    <switch
-       id="switch730">
-      <foreignObject
-         pointer-events="none"
-         width="100%"
-         height="100%"
-         requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"
-         style="overflow: visible; text-align: left;">
-        <xhtml:div
-           style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 38px; height: 1px; padding-top: 299px; margin-left: 571px;">
-          <xhtml:div
-             data-drawio-colors="color: rgb(0, 0, 0); "
-             style="box-sizing: border-box; font-size: 0px; text-align: center;">
-            <xhtml:div
-               style="display: inline-block; font-size: 12px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: all; white-space: normal; overflow-wrap: normal;">1</xhtml:div>
-          </xhtml:div>
-        </xhtml:div>
-      </foreignObject>
-      <text
-         x="590"
-         y="303"
-         fill="#000000"
-         font-family="Helvetica"
-         font-size="12px"
-         text-anchor="middle"
-         id="text728">1</text>
-    </switch>
-  </g>
   <path
      d="M 400,319 H 560"
      fill="none"
@@ -3571,7 +3587,7 @@
     </switch>
   </g>
   <rect
-     x="640"
+     x="630"
      y="284"
      width="50"
      height="30"
@@ -3580,7 +3596,7 @@
      pointer-events="all"
      id="rect748" />
   <g
-     transform="translate(-0.5,-0.5)"
+     transform="translate(-10.5,-0.5)"
      id="g754">
     <switch
        id="switch752">
@@ -3634,7 +3650,7 @@
      pointer-events="all"
      id="rect760" />
   <g
-     transform="translate(-0.5,-0.5)"
+     transform="translate(-0.5,-26.5)"
      id="g766">
     <switch
        id="switch764">
@@ -3841,39 +3857,8 @@
      stroke-miterlimit="10"
      pointer-events="all"
      id="path802" />
-  <g
-     transform="translate(-0.5,-6.5)"
-     id="g808">
-    <switch
-       id="switch806">
-      <foreignObject
-         pointer-events="none"
-         width="100%"
-         height="100%"
-         requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"
-         style="overflow: visible; text-align: left;">
-        <xhtml:div
-           style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 1px; height: 1px; padding-top: 421px; margin-left: 520px;">
-          <xhtml:div
-             data-drawio-colors="color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); "
-             style="box-sizing: border-box; font-size: 0px; text-align: center;">
-            <xhtml:div
-               style="display: inline-block; font-size: 11px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: all; background-color: rgb(255, 255, 255); white-space: nowrap;">if true then xor poly</xhtml:div>
-          </xhtml:div>
-        </xhtml:div>
-      </foreignObject>
-      <text
-         x="520"
-         y="424"
-         fill="#000000"
-         font-family="Helvetica"
-         font-size="11px"
-         text-anchor="middle"
-         id="text804">if true then xor poly</text>
-    </switch>
-  </g>
   <rect
-     x="570"
+     x="636"
      y="400"
      width="40"
      height="40"
@@ -3881,37 +3866,6 @@
      stroke="#000000"
      pointer-events="all"
      id="rect810" />
-  <g
-     transform="translate(-0.5,-0.5)"
-     id="g816">
-    <switch
-       id="switch814">
-      <foreignObject
-         pointer-events="none"
-         width="100%"
-         height="100%"
-         requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"
-         style="overflow: visible; text-align: left;">
-        <xhtml:div
-           style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 38px; height: 1px; padding-top: 420px; margin-left: 571px;">
-          <xhtml:div
-             data-drawio-colors="color: rgb(0, 0, 0); "
-             style="box-sizing: border-box; font-size: 0px; text-align: center;">
-            <xhtml:div
-               style="display: inline-block; font-size: 12px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: all; white-space: normal; overflow-wrap: normal;">2</xhtml:div>
-          </xhtml:div>
-        </xhtml:div>
-      </foreignObject>
-      <text
-         x="590"
-         y="424"
-         fill="#000000"
-         font-family="Helvetica"
-         font-size="12px"
-         text-anchor="middle"
-         id="text812">2</text>
-    </switch>
-  </g>
   <path
      d="M 400,440 H 560"
      fill="none"
@@ -3975,7 +3929,7 @@
     </switch>
   </g>
   <rect
-     x="640"
+     x="630"
      y="405"
      width="50"
      height="30"
@@ -3984,7 +3938,7 @@
      pointer-events="all"
      id="rect832" />
   <g
-     transform="translate(-0.5,-0.5)"
+     transform="translate(-10.5,-0.5)"
      id="g838">
     <switch
        id="switch836">
@@ -4038,7 +3992,7 @@
      pointer-events="all"
      id="rect844" />
   <g
-     transform="translate(-0.5,-0.5)"
+     transform="translate(-0.5,-26.5)"
      id="g850">
     <switch
        id="switch848">
@@ -4246,39 +4200,8 @@
      stroke-miterlimit="10"
      pointer-events="all"
      id="path886" />
-  <g
-     transform="translate(-0.5,-6.5)"
-     id="g892">
-    <switch
-       id="switch890">
-      <foreignObject
-         pointer-events="none"
-         width="100%"
-         height="100%"
-         requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"
-         style="overflow: visible; text-align: left;">
-        <xhtml:div
-           style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 1px; height: 1px; padding-top: 541px; margin-left: 520px;">
-          <xhtml:div
-             data-drawio-colors="color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); "
-             style="box-sizing: border-box; font-size: 0px; text-align: center;">
-            <xhtml:div
-               style="display: inline-block; font-size: 11px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: all; background-color: rgb(255, 255, 255); white-space: nowrap;">if true then xor poly</xhtml:div>
-          </xhtml:div>
-        </xhtml:div>
-      </foreignObject>
-      <text
-         x="520"
-         y="544"
-         fill="#000000"
-         font-family="Helvetica"
-         font-size="11px"
-         text-anchor="middle"
-         id="text888">if true then xor poly</text>
-    </switch>
-  </g>
   <rect
-     x="570"
+     x="636"
      y="520"
      width="40"
      height="40"
@@ -4286,37 +4209,6 @@
      stroke="#000000"
      pointer-events="all"
      id="rect894" />
-  <g
-     transform="translate(-0.5,-0.5)"
-     id="g900">
-    <switch
-       id="switch898">
-      <foreignObject
-         pointer-events="none"
-         width="100%"
-         height="100%"
-         requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"
-         style="overflow: visible; text-align: left;">
-        <xhtml:div
-           style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 38px; height: 1px; padding-top: 540px; margin-left: 571px;">
-          <xhtml:div
-             data-drawio-colors="color: rgb(0, 0, 0); "
-             style="box-sizing: border-box; font-size: 0px; text-align: center;">
-            <xhtml:div
-               style="display: inline-block; font-size: 12px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: all; white-space: normal; overflow-wrap: normal;">3</xhtml:div>
-          </xhtml:div>
-        </xhtml:div>
-      </foreignObject>
-      <text
-         x="590"
-         y="544"
-         fill="#000000"
-         font-family="Helvetica"
-         font-size="12px"
-         text-anchor="middle"
-         id="text896">3</text>
-    </switch>
-  </g>
   <path
      d="M 400,560 H 560"
      fill="none"
@@ -4380,7 +4272,7 @@
     </switch>
   </g>
   <rect
-     x="640"
+     x="630"
      y="525"
      width="50"
      height="30"
@@ -4389,7 +4281,7 @@
      pointer-events="all"
      id="rect916" />
   <g
-     transform="translate(-0.5,-0.5)"
+     transform="translate(-10.5,-0.5)"
      id="g922">
     <switch
        id="switch920">
@@ -4443,7 +4335,7 @@
      pointer-events="all"
      id="rect928" />
   <g
-     transform="translate(-0.5,-0.5)"
+     transform="translate(-0.5,-26.5)"
      id="g934">
     <switch
        id="switch932">
@@ -4618,4 +4510,149 @@
          id="text966">Text is not SVG - cannot display</text>
     </a>
   </switch>
+  <g
+     transform="translate(-0.5,113.5)"
+     id="g1497">
+    <switch
+       id="switch1495">
+      <foreignObject
+         pointer-events="none"
+         width="100%"
+         height="100%"
+         requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"
+         style="overflow: visible; text-align: left;">
+        <xhtml:div
+           style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 1px; height: 1px; padding-top: 181px; margin-left: 520px;">
+          <xhtml:div
+             data-drawio-colors="color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); "
+             style="box-sizing: border-box; font-size: 0px; text-align: center;">
+            <xhtml:div
+               style="display: inline-block; font-size: 11px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: all; background-color: rgb(255, 255, 255); white-space: nowrap;">if true then xor poly</xhtml:div>
+          </xhtml:div>
+        </xhtml:div>
+      </foreignObject>
+      <text
+         x="508"
+         y="184"
+         fill="#000000"
+         font-family="Helvetica"
+         font-size="11px"
+         text-anchor="middle"
+         id="text1491">if not equal then xor poly</text>
+      <text
+         x="508"
+         y="304"
+         fill="#000000"
+         font-family="Helvetica"
+         font-size="11px"
+         text-anchor="middle"
+         id="text1493">if not equal then xor poly</text>
+    </switch>
+  </g>
+  <g
+     transform="translate(-0.5,233.5)"
+     id="g1505">
+    <switch
+       id="switch1503">
+      <foreignObject
+         pointer-events="none"
+         width="100%"
+         height="100%"
+         requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"
+         style="overflow: visible; text-align: left;">
+        <xhtml:div
+           style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 1px; height: 1px; padding-top: 181px; margin-left: 520px;">
+          <xhtml:div
+             data-drawio-colors="color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); "
+             style="box-sizing: border-box; font-size: 0px; text-align: center;">
+            <xhtml:div
+               style="display: inline-block; font-size: 11px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: all; background-color: rgb(255, 255, 255); white-space: nowrap;">if true then xor poly</xhtml:div>
+          </xhtml:div>
+        </xhtml:div>
+      </foreignObject>
+      <text
+         x="508"
+         y="184"
+         fill="#000000"
+         font-family="Helvetica"
+         font-size="11px"
+         text-anchor="middle"
+         id="text1499">if not equal then xor poly</text>
+      <text
+         x="508"
+         y="304"
+         fill="#000000"
+         font-family="Helvetica"
+         font-size="11px"
+         text-anchor="middle"
+         id="text1501">if not equal then xor poly</text>
+    </switch>
+  </g>
+  <g
+     transform="translate(-0.5,353.5)"
+     id="g1513">
+    <switch
+       id="switch1511">
+      <foreignObject
+         pointer-events="none"
+         width="100%"
+         height="100%"
+         requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"
+         style="overflow: visible; text-align: left;">
+        <xhtml:div
+           style="display: flex; align-items: unsafe center; justify-content: unsafe center; width: 1px; height: 1px; padding-top: 181px; margin-left: 520px;">
+          <xhtml:div
+             data-drawio-colors="color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); "
+             style="box-sizing: border-box; font-size: 0px; text-align: center;">
+            <xhtml:div
+               style="display: inline-block; font-size: 11px; font-family: Helvetica; color: rgb(0, 0, 0); line-height: 1.2; pointer-events: all; background-color: rgb(255, 255, 255); white-space: nowrap;">if true then xor poly</xhtml:div>
+          </xhtml:div>
+        </xhtml:div>
+      </foreignObject>
+      <text
+         x="508"
+         y="184"
+         fill="#000000"
+         font-family="Helvetica"
+         font-size="11px"
+         text-anchor="middle"
+         id="text1507">if not equal then xor poly</text>
+      <text
+         x="508"
+         y="304"
+         fill="#000000"
+         font-family="Helvetica"
+         font-size="11px"
+         text-anchor="middle"
+         id="text1509">if not equal then xor poly</text>
+    </switch>
+  </g>
+  <g
+     id="g1523">
+    <path
+       d="m 611.12,189.99 6.95,-3.6 -1.7,3.53 1.79,3.47 z"
+       fill="#000000"
+       stroke="#000000"
+       stroke-miterlimit="10"
+       pointer-events="all"
+       id="path1519" />
+  </g>
+  <g
+     id="g1529">
+    <path
+       d="m 610,220 c 14.96912,-10.1943 32.15767,-31.01659 6.37,-30.08"
+       fill="none"
+       stroke="#000000"
+       stroke-miterlimit="10"
+       pointer-events="stroke"
+       id="path1525"
+       sodipodi:nodetypes="cc" />
+    <path
+       d="m 611.12,189.99 6.95,-3.6 -1.7,3.53 1.79,3.47 z"
+       fill="#000000"
+       stroke="#000000"
+       stroke-miterlimit="10"
+       pointer-events="all"
+       id="path1527" />
+  </g>
 </svg>
