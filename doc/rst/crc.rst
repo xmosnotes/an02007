@@ -131,9 +131,9 @@ and ``p`` from the assembly mnemonics.
  ============= =========== ============================== ============================= 
   Instruction   bit_count   Mnemonic and Arguments                   Other            
  ============= =========== ============================== ============================= 
- ``crc32``         32      ``crc32 d, x, p``              -                
- ``crc8``          8       ``crc8 d, x, e, p``            -  
- ``crcn``          n       ``crcn d, x, p, n``            - 
+ ``crc32``         32      ``crc32 d, x, p``
+ ``crc8``          8       ``crc8 d, x, e, p``
+ ``crcn``          n       ``crcn d, x, p, n``
  ``crc32_inc``     32      ``crc32_inc d, a, x, p, bitp`` Increment ``a``
  ============= =========== ============================== ============================= 
 
