@@ -58,10 +58,27 @@ following implementation, or one very similar:
 
 In the implementation above the data is consumed byte-wise but with a
 trivial transformation it could be adjusted to consume any number of bits.
+The code below assumes that the data is stored as an array of ``len`` bits:
+
+.. code-block:: c
+
+  uint32_t crc32(uint32_t len, uint8_t *data, uint32_t init,
+                 uint32_t final_xor) {
+      uint32_t val, crc = init;
+      while( len-- ) {
+          val = (crc ^ *data++) & 0x1;
+          if (val)
+              crc = POLY ^ crc >> 1;
+          else
+              crc = crc >> 1;
+      }
+      return crc ^ final_xor;
+  }
+  
 Of note here is that the ``data`` is inserted at the left most end of the
 shift register, ``crc``.
 
-You may also find the:
+In the byte-wise version you may also find the:
 
 .. code-block:: c
 
@@ -85,13 +102,13 @@ The XMOS CRC Instructions
 Across the XCORE ISAs there are four instructions that assist in
 calculating CRCs.
 
-* crc32
+* ``crc32``
 
-* crc8
+* ``crc8``
 
-* crcn
+* ``crcn``
 
-* crc32_inc
+* ``crc32_inc``
 
 The implementation can be generalised by the following C code:
 
@@ -111,31 +128,31 @@ The implementation can be generalised by the following C code:
 where ``data``, ``crc`` and ``poly`` from the C implementation match to ``d``, ``x``,
 and ``p`` from the assembly mnemonics.
 
-+-------------+-----------+----------------------------+-----------------------------+
-| Instruction | bit_count | Mnemonic and Arguments     |             Other           |
-+=============+===========+============================+=============================+
-|   crc32     |   32      |  crc32 d, x, p             |                             |
-+-------------+-----------+----------------------------+-----------------------------+
-|    crc8     |    8      |  crc8 d, x, e, p           |                             |
-+-------------+-----------+----------------------------+-----------------------------+
-|    crcn     |    n      |  crcn d, x, p, n           |                             |
-+-------------+-----------+----------------------------+-----------------------------+
-| crc32_inc   |   32      | crc32_inc d, a, x, p, bitp | Increments register ``a``   |
-+-------------+-----------+----------------------------+-----------------------------+
+ ============= =========== ============================== ============================= 
+  Instruction   bit_count   Mnemonic and Arguments                   Other            
+ ============= =========== ============================== ============================= 
+ ``crc32``         32      ``crc32 d, x, p``
+ ``crc8``          8       ``crc8 d, x, e, p``
+ ``crcn``          n       ``crcn d, x, p, n``
+ ``crc32_inc``     32      ``crc32_inc d, a, x, p, bitp`` Increment ``a``
+ ============= =========== ============================== ============================= 
 
 The key difference between the standard form and the XMOS instructions is
 the point of insertion into the shift register. In the XMOS implementations
 the data is inserted at the right most end of the shift register with the
 bit exiting on the left determining if the polynomial xor should be
 applied. In the standard form, otherwise known as the DIRECT TABLE
-ALGORITHM, the data is inserted at the left most end. This difference
-manifests as the standard form XORing every bit of inserted data into the
-crc as it is ingested and the XMOS implementation running 32 bits behind.
+ALGORITHM, the data is inserted at the left most end.
+
+This difference manifests as the standard form XORing every bit of inserted
+data into the crc as it is ingested and the XMOS implementation running "32
+bits behind".
 
 .. figure:: images/poly_crc.*
    :scale: 50 %
    :align: center
 
+   CRC creation
 
 Data Bit Ordering
 +++++++++++++++++
@@ -144,6 +161,11 @@ In order to compute CRC efficiently the XMOS CRC instructions can ingest
 many bits at a time. Upon executing a XMOS CRC instruction the instruction
 will ingest the data from the right most bit, bit 0, until it has ingested
 the count required by the particular instruction.
+
+Bits are ingested from the right, as this matches up with the way that
+ports serialise and deserialise data. Serialisation outputs the LSB first
+and shifts right. Deserialisation shifts right and insers the new data as
+the MSB.
 
 If the bit ordering of data stored in memory or data coming from your input
 stream is different, then the BITREV and BYTEREV instructions can be used
@@ -159,6 +181,8 @@ This means that the bit field representing the polynomial will have its
 highest order powers of x in the least significant bits, i.e. to the right.
 The left most bit of the bit field represents the x^0 term, the right most
 represents x^31 and x^32 is implicitly one.
+
+Note here on polynomials with 16 bits - they must be right-aligned?
 
 Example - Ethernet
 ------------------
@@ -270,12 +294,21 @@ Computing the CRC with a Polynomial of Fewer than 32 bits
 Using the XMOS CRC instructions any length of polynomial up to 32 can be
 implemented. To achieve an M-bit CRC
 
+[[I don't think this is right, I believe the top 32-M bits are empty
+At least, that's what the USB stack does, it uses 0x0000A001 as it's
+polynomial. Also, I am not convinced it shifts a word of zeroes through
+it.
+
+It may be that both are correct; as it may be that aligning the
+polynomial to the right means that the zeroes go through it automatically
+as there is 16 bits of zeroes in the polynomials. All these equivalences!]]
+
 * Set the polynomial register to the reversed representation of the desired
   polynomial. The least significant (32-M) bits of the polynomial will now
   be all zeroes.
 
 * Initialise the crc register to the value you want but left-aligned, i.e.
-  crc = initial_m_bit_value << (32 - M);
+  ``crc = initial_m_bit_value << (32 - M);``
 
 * Ingest the data as normal using any of the CRC instructions.
 
@@ -286,3 +319,4 @@ Helpful Links
 
 .. [CRCcalc] *CRC Calculator* https://crccalc.com
 .. [wikipedia-CRC] *CRC pages on Wikipedia* http://en.wikipedia.org/wiki/Cyclic_redundancy_check
+
