@@ -131,9 +131,9 @@ and ``p`` from the assembly mnemonics.
  ============= =========== ============================== ============================= 
   Instruction   bit_count   Mnemonic and Arguments                   Other            
  ============= =========== ============================== ============================= 
- ``crc32``         32      ``crc32 d, x, p``
- ``crc8``          8       ``crc8 d, x, e, p``
- ``crcn``          n       ``crcn d, x, p, n``
+ ``crc32``         32      ``crc32 d, x, p``              -                
+ ``crc8``          8       ``crc8 d, x, e, p``            -  
+ ``crcn``          n       ``crcn d, x, p, n``            - 
  ``crc32_inc``     32      ``crc32_inc d, a, x, p, bitp`` Increment ``a``
  ============= =========== ============================== ============================= 
 
@@ -148,7 +148,7 @@ This difference manifests as the standard form XORing every bit of inserted
 data into the crc as it is ingested and the XMOS implementation running "32
 bits behind".
 
-.. figure:: images/poly_crc.*
+.. figure:: images/poly_crc.svg
    :scale: 50 %
    :align: center
 
