@@ -114,8 +114,8 @@ The implementation can be generalised by the following C code:
 
 .. code-block:: c
 
-  uint32_t crc_xcore(uint32_t crc, uint32_t data, uint32_t poly, unsigned bit_count){
-      for(int i=0;i<bit_count;i++){
+  uint32_t crc_xcore(uint32_t crc, uint32_t data, uint32_t poly, uint32_t count){
+      for(int i=0; i<count; i++){
         if(crc&1)
           crc = ( ((data&1)<<31) | (crc>>1) )^poly;
         else 
@@ -128,14 +128,14 @@ The implementation can be generalised by the following C code:
 where ``data``, ``crc`` and ``poly`` from the C implementation match to ``d``, ``x``,
 and ``p`` from the assembly mnemonics.
 
- ============= =========== ============================== ============================= 
-  Instruction   bit_count   Mnemonic and Arguments                   Other            
- ============= =========== ============================== ============================= 
- ``crc32``         32      ``crc32 d, x, p``
- ``crc8``          8       ``crc8 d, x, e, p``
- ``crcn``          n       ``crcn d, x, p, n``
- ``crc32_inc``     32      ``crc32_inc d, a, x, p, bitp`` Increment ``a``
- ============= =========== ============================== ============================= 
+ ============= =========== ============================== =============================
+  Instruction   count      Mnemonic and Arguments          Other
+ ============= =========== ============================== =============================
+ ``crc32``         32      ``crc32 x, d, p``
+ ``crcn``          n       ``crcn  x, d, p, n``
+ ``crc8``          8       ``crc8  x, e, d, p``            ``e = d << 8``
+ ``crc32_inc``     32      ``crc32_inc x, d, p, a, b``     ``a = a + b``
+ ============= =========== ============================== =============================
 
 The key difference between the standard form and the XMOS instructions is
 the point of insertion into the shift register. In the XMOS implementations
