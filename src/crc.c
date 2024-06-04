@@ -5,33 +5,34 @@
 #include <assert.h>
 #include <time.h>
 
-static const uint32_t n_bit_tests[26][2] = {
-  {1, 1},
-  {3, 0x6},
-  {4, 0xc},
-  {5, 0x15},
-  {5, 0x14},
-  {6, 0x39},
-  {6, 0x38},
-  {6, 0x26},
-  {6, 0x3d},
-  {6, 0x30},
-  {7, 0x48},
-  {7, 0x53},
-  {8, 0xab},
-  {8, 0xf4},
-  {8, 0xe5},
-  {8, 0xe0},
-  {8, 0x8c},
-  {8, 0x9c},
-  {8, 0x92},
-  {8, 0xb8},
-  {8, 0xd9},
-  {10, 0x331},
-  {10, 0x26f},
-  {10, 0x2ba},
-  {11, 0x50e},
-  {12, 0xf01}
+static const uint32_t n_bit_tests[][2] = {
+  {1, 1}, //CRC-1
+  {3, 0x6}, //CRC-3-GSM
+  {4, 0xc}, //CRC-4-ITU
+  {5, 0x12}, //CRC-5-EPC
+  {5, 0x15}, //CRC-5-USB
+  {5, 0x14}, //CRC-5-ITU
+  {6, 0x39}, //CRC-6-CDMA2000-A
+  {6, 0x38}, //CRC-6-CDMA2000-B
+  {6, 0x26}, //CRC-6-DARC
+  {6, 0x3d}, //CRC-6-GSM
+  {6, 0x30}, //CRC-6-ITU
+  {7, 0x48}, //CRC-7
+  {7, 0x53}, //CRC-7-MVB
+  {8, 0xab}, //CRC-8
+  {8, 0xf4}, //CRC-8-AUTOSAR
+  {8, 0xe5}, //CRC-8-Bluetooth
+  {8, 0xe0}, //CRC-8-CCITT
+  {8, 0x8c}, //CRC-8-Dallas/Maxim	
+  {8, 0x9c}, //CRC-8-DARC
+  {8, 0x92}, //CRC-8-GSM-B
+  {8, 0xb8}, //CRC-8-SAE J1850
+  {8, 0xd9}, //CRC-8-WCDMA
+  {10, 0x331}, //CRC-10
+  {10, 0x26f}, //CRC-10-CDMA2000
+  {10, 0x2ba}, //CRC-10-GSM
+  {11, 0x50e}, //CRC-11
+  {12, 0xf01} //CRC-12
 };
 
 uint32_t bitrev(uint32_t x) {
