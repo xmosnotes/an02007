@@ -5,6 +5,35 @@
 #include <assert.h>
 #include <time.h>
 
+static const uint32_t n_bit_tests[26][2] = {
+  {1, 1},
+  {3, 0x6},
+  {4, 0xc},
+  {5, 0x15},
+  {5, 0x14},
+  {6, 0x39},
+  {6, 0x38},
+  {6, 0x26},
+  {6, 0x3d},
+  {6, 0x30},
+  {7, 0x48},
+  {7, 0x53},
+  {8, 0xab},
+  {8, 0xf4},
+  {8, 0xe5},
+  {8, 0xe0},
+  {8, 0x8c},
+  {8, 0x9c},
+  {8, 0x92},
+  {8, 0xb8},
+  {8, 0xd9},
+  {10, 0x331},
+  {10, 0x26f},
+  {10, 0x2ba},
+  {11, 0x50e},
+  {12, 0xf01}
+};
+
 uint32_t bitrev(uint32_t x) {
     x = (((x & 0xaaaaaaaa) >> 1) | ((x & 0x55555555) << 1));
     x = (((x & 0xcccccccc) >> 2) | ((x & 0x33333333) << 2));
@@ -93,6 +122,10 @@ void check_magic_number(uint32_t poly, uint32_t magic)
 #define ETHERNET_INITIAL_VALUE 0xffffffff
 #define ETHERNET_FINAL_XOR 0xffffffff
 
+#define USB_POLY 0x14
+#define USB_INITIAL_VALUE 0x1f
+#define USB_FINAL_XOR 0x1f
+
 void test_ethernet_rx(){
 
   const unsigned int length = 20;
@@ -165,55 +198,54 @@ void test_crcn(){
   }
 }
 
-void test_8bit_poly(){
-  const uint32_t poly = 0x9C; //CRC-8-DARC 
-  const unsigned int length = 4*5;
-  uint8_t data[length];
-  for (int i=0;i<length;i++)
-    data[i] = rand();
+void test_n_bit_poly(){
 
-  uint8_t spec_crc = crc32_ref(sizeof(data), data,  0, 0, poly);
+  for(int idx=0;idx< sizeof(n_bit_tests) / sizeof(n_bit_tests[0]); idx++){
 
-  //The CRC32 instruction
-  uint32_t xmos_crc = 0;
-  for(int i=0;i<sizeof(data);i++){
-    //crc8_asm consumes one byte at a time
-    xmos_crc = crc8_asm(xmos_crc, data[i], poly); 
+    uint32_t poly = n_bit_tests[idx][0];
+    uint32_t poly_len = n_bit_tests[idx][0];
+
+    const unsigned int length = 4*12;
+    uint8_t data[length];
+    for (int i=0;i<length;i++)
+      data[i] = rand();
+    
+    uint32_t mask = (1<<(poly_len)) - 1;
+    uint32_t init = rand()&mask;
+    uint32_t final_xor = rand()&mask;
+
+    uint32_t spec_crc = crc32_ref(sizeof(data), data,  init, final_xor, poly);
+
+    //Using the CRC32 instruction
+
+    //First XOR in the initial CRC into the data 
+    for(int len=0;len < poly_len; len +=8){
+      data[len/8] = (init ^ data[len/8]);
+      init >>= 8;
+    }
+
+    //Then perform the data ingestion as normal
+    uint32_t xmos_crc = 0;
+    for(int i=0;i<sizeof(data);i++){
+      //crc8_asm consumes one byte at a time
+      xmos_crc = crc8_asm(xmos_crc, data[i], poly); 
+    }
+
+    //Finally, ingest 32 zeros with the final_xor included.
+    xmos_crc = crc32_asm(xmos_crc, final_xor, poly);
+
+    assert(spec_crc == xmos_crc);
   }
-
-  xmos_crc = crc32_asm(xmos_crc, 0, poly);
-
-  assert(spec_crc == xmos_crc);
 }
 
 
-void test_7bit_poly(){
-  const uint32_t poly = 0x48; //CRC-7
-  const unsigned int length = 4*5;
-  uint8_t data[length];
-  for (int i=0;i<length;i++)
-    data[i] = rand();
 
-  uint8_t spec_crc = crc32_ref(sizeof(data), data,  0, 0, poly);
-
-  //The CRC32 instruction
-  uint32_t xmos_crc = 0;
-  for(int i=0;i<sizeof(data);i++){
-    //crc8_asm consumes one byte at a time
-    xmos_crc = crc8_asm(xmos_crc, data[i], poly); 
-  }
-
-  xmos_crc = crc32_asm(xmos_crc, 0, poly);
-
-  assert(spec_crc == xmos_crc);
-}
 
 int main(){
   srand ( time(NULL) );
   for(int i=0;i<16;i++){
     test_crcn();
-    test_8bit_poly();
-    test_7bit_poly();
+    test_n_bit_poly();
     test_ethernet_rx();
     test_ethernet_tx();
   }
