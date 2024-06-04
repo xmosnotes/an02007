@@ -165,7 +165,7 @@ the count required by the particular instruction.
 
 Bits are ingested from the right, as this matches up with the way that
 ports serialise and deserialise data. Serialisation outputs the LSB first
-and shifts right. Deserialisation shifts right and insers the new data as
+and shifts right. Deserialisation shifts right and insert the new data as
 the MSB.
 
 If the bit ordering of data stored in memory or data coming from your input
@@ -297,7 +297,8 @@ implemented. To achieve an M-bit CRC
 
 * Set the polynomial register to the reversed representation of the desired
   polynomial. i.e. for the 7 bit poly x^7 + x^3 + 1 the forward representation 
-  is 0x9, the reversed representation is 0x48.
+  is 0x9, the reversed representation is 0x48. Note that for an M-bit CRC
+  bit M-1 must be '1' and the M most-significant bits are '0'.
 
 * Apply the ``initial_crc`` value, M-bits, to the initial M-bits of the data by 
   preforming an XOR between them.
@@ -333,7 +334,8 @@ Computing the CRC by Ingesting Fewer than 32 bits at a Time
 -----------------------------------------------------------
 
 The XMOS instruction set makes this very easy, ``crcn`` ingests ``n`` bits at a 
-time, up to 32.
+time, up to 32. Alternatively, data can be ingested and shifted bytewise by
+using the ``crc8`` instruction.
 
 
 
