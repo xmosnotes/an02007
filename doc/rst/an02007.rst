@@ -36,7 +36,7 @@ The following standard terms are used to define a CRC algorithm instance:
 C functions that illustrate the behaviour of an XMOS ISA assembly
 instruction will have the suffix ``_asm``.
 
-Standard Form of a CRC
+Standard form of a CRC
 ----------------------
 
 Upon searching for a CRC implementation one is likely to come across the
@@ -97,7 +97,7 @@ resulting ``val`` depends solely on the 8 bit initial ``val`` and thus can
 be precomputed.
 
 
-The XMOS CRC Instructions
+The XMOS CRC instructions
 -------------------------
 
 Across the XCORE ISAs there are four instructions that assist in
@@ -155,7 +155,7 @@ bits behind".
 
    CRC creation
 
-Data Bit Ordering
+Data bit ordering
 +++++++++++++++++
 
 In order to compute CRC efficiently the XMOS CRC instructions can ingest
@@ -174,7 +174,7 @@ to alter the order. BITREV will swap all bits form left to right. BYTEREV
 swaps the byte in a word. A combination of the two can swap all bits in a
 byte.
 
-Polynomial Representation
+Polynomial representation
 +++++++++++++++++++++++++
 
 The XMOS CRC instructions use a reversed representation of the polynomial.
@@ -289,7 +289,7 @@ This allows the CRC to be computed such that at the end of the ingestion of
 all the data the crc, in correct, should be in the state of
 ``final_xor_value``.
 
-Computing the CRC with a Polynomial that is Shorter than 32 bits
+Computing the CRC with a polynomial that is shorter than 32 bits
 ----------------------------------------------------------------
 
 Using the XMOS CRC instructions any length of polynomial up to 32 can be
@@ -330,7 +330,7 @@ source code.
     xmos_crc = crc32_asm(xmos_crc, final_xor, poly);
 
 
-Computing the CRC by Ingesting Fewer than 32 bits at a Time
+Computing the CRC by ingesting fewer than 32 bits at a time
 -----------------------------------------------------------
 
 The XMOS instruction set makes this very easy, ``crcn`` ingests ``n`` bits at a 
@@ -340,7 +340,7 @@ using the ``crc8`` instruction.
 
 
 
-Helpful Links
+Helpful links
 -------------
 
 * *CRC Calculator* https://crccalc.com
