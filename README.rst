@@ -1,7 +1,7 @@
 AN02007: Calculating Cyclic Redundancy Checks (CRC) on XCORE
 ============================================================
 
-:version: 0.0.1
+:version: 1.0.0
 :maintainer: XMOS
 :scope: Example
 :description: This note explains how to calculate a CRC
