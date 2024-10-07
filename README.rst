@@ -17,7 +17,7 @@ Overview
 
 This note explains how to calculate a CRC and how to accelerate it using
 the XMOS ISA. Conversely, it explains how the XMOS ISA instructions relate
-to CRCs used in everyday applications
+to CRCs used in everyday applications.
 
 Key Features
 ************
