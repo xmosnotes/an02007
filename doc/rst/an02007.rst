@@ -58,7 +58,9 @@ following implementation, or one very similar:
 
 In the implementation above the data is consumed byte-wise but with a
 trivial transformation it could be adjusted to consume any number of bits.
-The code below assumes that the data is stored as an array of ``len`` bits:
+The code below assumes that the data is stored as an array of ``len``
+bytes, each of which contains a single bit, showing the computation of the CRC over
+``len`` bits:
 
 .. code-block:: c
 
@@ -140,10 +142,11 @@ and ``p`` from the assembly mnemonics.
 
 The key difference between the standard form and the XMOS instructions is
 the point of insertion into the shift register. In the XMOS implementations
-the data is inserted at the right most end of the shift register with the
-bit exiting on the left determining if the polynomial xor should be
+the data is inserted at the most-significant end of the shift register with the
+bit exiting on the least-significant end determining if the polynomial xor should be
 applied. In the standard form, otherwise known as the DIRECT TABLE
-ALGORITHM, the data is inserted at the left most end. This is shown in :numref:`poly_fig`.
+ALGORITHM, the data is inserted together with the least-significant bit.
+This is shown in :numref:`poly_fig`.
 
 This difference manifests as the standard form XORing every bit of inserted
 data into the crc as it is ingested and the XMOS implementation running "32
@@ -219,16 +222,16 @@ transmitted the FCS is complete and need to be transmitted also.
   set crc, 0
 
   fetch data              // get the data 
-  crc32 ~data, crc, poly  // ingest the first word inverted
+  crc32 crc, ~data, poly  // ingest the first word inverted
   out data                // output the data 
 
   data_loop:
     fetch data            // get the data 
-    crc32 data, crc, poly // ingest the data
+    crc32 crc, data, poly // ingest the data
     out data              // output the data 
     bu loop               // loop
 
-  crc32 ~0, crc, poly     // finalise the crc
+  crc32 crc, ~0, poly     // finalise the crc
   out crc                 // output the crc 
 
 
@@ -247,11 +250,11 @@ we can simply replace it with a NOT instruction:
 
   data_loop:
     fetch data            // get the data 
-    crc32 data, crc, poly // ingest the data
+    crc32 crc, data, poly // ingest the data
     out data              // output the data 
     bu loop               // loop
 
-  crc32 ~0, crc, poly     // finalise the crc
+  crc32 crc, ~0, poly     // finalise the crc
   out crc                 // output the crc 
 
 Here is the optimised XMOS pseudo assembly for implementing a ethernet
@@ -266,7 +269,7 @@ against.
 
   data_loop:
     input data            // get the data
-    crc32 data, crc, poly // ingest the data including the FCS
+    crc32 crc, data, poly // ingest the data including the FCS
 
   //check that crc is 0xffffffff
 

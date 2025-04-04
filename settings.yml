@@ -3,7 +3,7 @@
 an_number: AN02007
 project: '{{an_number}}'
 title: '{{an_number}}: Calculating Cyclic Redundancy Checks (CRC) on XCORE'
-version: 1.0.0
+version: 1.1.0
 
 documentation:
   exclude_patterns_path: doc/exclude_patterns.inc
