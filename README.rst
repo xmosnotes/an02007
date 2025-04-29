@@ -10,7 +10,7 @@ AN02007: Calculating Cyclic Redundancy Checks (CRC) on XCORE
 :description: This note explains how to calculate a CRC
 :category: General Purpose
 :keywords: CRC
-:hardware: XCORE-AI-EXPLORER
+:hardware: XK-EVK-XU316
 
 Overview
 ********
