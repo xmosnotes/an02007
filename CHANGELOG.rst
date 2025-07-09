@@ -1,12 +1,11 @@
-AN02007 Changelog
-=================
+AN02007 Change log
+==================
 
 1.1.0
 -----
 
-  * Corrected the text around figure 1 that had left and right swapped
-
-  * Fixed the operand order in pseudo assembly
+  * FIXED:  Text around figure 1 had left and right swapped
+  * FIXED:  Incorrect operand order in pseudo assembly
 
 1.0.0
 -----
