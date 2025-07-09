@@ -1,8 +1,8 @@
-# This file relates to internal XMOS infrastructure and should be ignored by users
+# This file relates to internal XMOS infrastructure and should be ignored by external users
 
 an_number: AN02007
 project: '{{an_number}}'
-title: '{{an_number}}: Calculating Cyclic Redundancy Checks (CRC) on XCORE'
+title: '{{an_number}}: Calculating Cyclic Redundancy Checks (CRC) on xcore'
 version: 1.1.0
 
 documentation:
