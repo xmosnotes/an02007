@@ -1,4 +1,4 @@
-AN02007: Calculating Cyclic Redundancy Checks (CRC) on XCORE
+AN02007: Calculating Cyclic Redundancy Checks (CRC) on xcore
 ============================================================
 
 A Cyclic Redundancy Check (CRC) is a type of error-detecting code used to
@@ -99,10 +99,10 @@ resulting ``val`` depends solely on the 8 bit initial ``val`` and thus can
 be precomputed.
 
 
-The XMOS CRC instructions
--------------------------
+`xcore` CRC instructions
+------------------------
 
-Across the XCORE ISAs there are four instructions that assist in
+Across the `xcore` ISAs there are four instructions that assist in
 calculating CRCs.
 
 * ``crc32``
@@ -163,8 +163,8 @@ bits behind".
 Data bit ordering
 +++++++++++++++++
 
-In order to compute CRC efficiently the XMOS CRC instructions can ingest
-many bits at a time. Upon executing a XMOS CRC instruction the instruction
+In order to compute CRC efficiently the `xcore` CRC instructions can ingest
+many bits at a time. Upon executing a `xcore` CRC instruction the instruction
 will ingest the data from the right most bit, bit 0, until it has ingested
 the count required by the particular instruction.
 
@@ -182,7 +182,7 @@ byte.
 Polynomial representation
 +++++++++++++++++++++++++
 
-The XMOS CRC instructions use a reversed representation of the polynomial.
+The `xcore` CRC instructions use a reversed representation of the polynomial.
 This means that the bit field representing the polynomial will have its
 highest order powers of x in the least significant bits, i.e. to the right.
 The left most bit of the bit field represents the x^0 term, the right most
@@ -298,7 +298,7 @@ all the data the crc, in correct, should be in the state of
 Computing the CRC with a polynomial that is shorter than 32 bits
 ----------------------------------------------------------------
 
-Using the XMOS CRC instructions any length of polynomial up to 32 can be
+Using the `XMOS` CRC instructions any length of polynomial up to 32 can be
 implemented. To achieve an M-bit CRC
 
 * Set the polynomial register to the reversed representation of the desired
@@ -339,11 +339,9 @@ source code.
 Computing the CRC by ingesting fewer than 32 bits at a time
 -----------------------------------------------------------
 
-The XMOS instruction set makes this very easy, ``crcn`` ingests ``n`` bits at a 
+The `xcore` instruction set makes this very easy, ``crcn`` ingests ``n`` bits at a 
 time, up to 32. Alternatively, data can be ingested and shifted bytewise by
 using the ``crc8`` instruction.
-
-
 
 
 Helpful links
