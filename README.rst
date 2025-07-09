@@ -1,7 +1,7 @@
 :orphan:
 
 ############################################################
-AN02007: Calculating Cyclic Redundancy Checks (CRC) on XCORE
+AN02007: Calculating Cyclic Redundancy Checks (CRC) on xcore
 ############################################################
 
 :vendor: XMOS
@@ -12,42 +12,40 @@ AN02007: Calculating Cyclic Redundancy Checks (CRC) on XCORE
 :keywords: CRC
 :hardware: XK-EVK-XU316
 
-Overview
-********
-
-This note explains how to calculate a CRC and how to accelerate it using
-the XMOS ISA. Conversely, it explains how the XMOS ISA instructions relate
-to CRCs used in everyday applications.
-
-Key Features
-************
-
-  * CRC computations
-
-Known Issues
-************
-
-  * None
-
-Required Tools
-**************
-
-  * XMOS XTC Tools: 15.3.0
-
-
-Required Libraries (Dependencies)
-*********************************
-
-  * None
-
-Related Notes
-*************
-
-  * None
-
-
-Support
+*******
+Summary
 *******
 
-This package is supported by XMOS Ltd. Issues can be raised against the software at: http://www.xmos.com/support
+This note explains how to calculate a CRC and how to accelerate it using
+the `XMOS` ISA. Conversely, it explains how the `XMOS` ISA instructions relate
+to CRCs used in everyday applications.
 
+********
+Features
+********
+
+* CRC computations
+
+************
+Known issues
+************
+
+* None
+
+**************
+Required tools
+**************
+
+* XMOS XTC Tools: 15.3.1
+
+*********************************
+Required libraries (dependencies)
+*********************************
+
+* None
+
+*************
+Related notes
+*************
+
+* None
