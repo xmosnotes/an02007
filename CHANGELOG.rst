@@ -1,5 +1,14 @@
-AN02007 Change log
+an02007 change log
 ==================
+
+UNRELEASED
+----------
+
+  * ADDED:  CRC-16/USB generation and receive checks, including empty payloads
+  * CHANGED:  Updated the application note layout and build pipeline
+  * FIXED:  CRC input bit position, ``crc8`` shift direction and polynomial alignment
+  * FIXED:  Short CRC example handles messages shorter than the CRC width
+    and uses the polynomial column of the test table
 
 1.1.0
 -----
@@ -11,3 +20,4 @@ AN02007 Change log
 -----
 
   * Initial release
+

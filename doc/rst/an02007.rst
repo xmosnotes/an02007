@@ -1,353 +1,266 @@
-AN02007: Calculating Cyclic Redundancy Checks (CRC) on xcore
+AN02007: Calculating Cyclic Redundancy Checks (CRC) on XCORE
 ============================================================
 
-A Cyclic Redundancy Check (CRC) is a type of error-detecting code used to
-detect accidental changes to raw data in digital networks and storage
-devices. It's a simple but powerful technique to ensure data integrity.
-When data is transmitted or stored, CRCs help verify that the information
-has not been altered or corrupted. Typically, checksums, calculated by a
-CRC, are attached to their corresponding data to allow a consumer of that
-data to verify it's integrity. The computation involved is based around
-polynomial division.
+A cyclic redundancy check (CRC) detects accidental changes to transmitted
+or stored data. The sender appends a checksum calculated by polynomial
+division. The receiver can calculate the checksum again and compare it
+with the received value.
+
+This note shows how to adapt a conventional CRC calculation to the XCORE
+instruction set, using Ethernet frames and USB data packets as examples.
+
+Running the example
+-------------------
+
+From the repository root in an XTC Tools 15.3.1 environment, build and run
+the example in the simulator:
+
+.. code-block:: console
+
+   $ cmake -G "Unix Makefiles" -B build
+   $ xmake -C build
+   $ xsim app_an02007/bin/app_an02007.xe
+
+The program exits silently on success. An assertion fails if the results
+disagree. Functions with the suffix ``_asm`` model the CRC instructions
+in C so you can step through the calculation.
 
 Nomenclature
 ------------
 
 The following standard terms are used to define a CRC algorithm instance:
 
-* Bit Width: The width of the CRC value, n bits. The width of the
-  polynomial is then limited to n bits ((n+1) if including the implicit
-  bit).
+* Width: The number of bits in the CRC value, n.
 
-* Polynomial: Used to generate the CRC, stored as a bit string with each
-  bit representing an increasing or decreasing order of x.
+* Polynomial: Each bit represents the coefficient of a power of x.
+  The leading term x^n is implicit.
 
-* Input reflected: If reflected then the input bytes are fed into the CRC
-  in reverse order, i.e. bit 0 is first and bit 7 is last.
+* Input reflected: Process bit 0 of each byte first and bit 7 last.
+  The byte order is unchanged.
 
-* Result reflected: The output CRC value is reflected, i.e. bit-reversed,
-  before being returned. It is done over the whole n bits, not byte wise.
+* Result reflected: Reverse the bits of the whole n-bit result before
+  the final XOR. A reflected implementation may already produce this order.
 
-* Initial Value: The value used to initialize the CRC value. 
+* Initial value: The starting value of the CRC.
 
-* Final XOR value: This is a value, the same width as the CRC, that is
-  XORed in at the end of the data ingestion.
-
-C functions that illustrate the behaviour of an XMOS ISA assembly
-instruction will have the suffix ``_asm``.
+* Final XOR value: The n-bit value XORed with the result after processing
+  the message.
 
 Standard form of a CRC
 ----------------------
 
-Upon searching for a CRC implementation one is likely to come across the
-following implementation, or one very similar:
+The reference implementation processes one byte at a time using a
+reflected polynomial:
+
+.. literalinclude:: ../../app_an02007/src/crc.c
+   :language: c
+   :start-at: uint32_t crc32_ref(
+   :end-before: uint32_t crc_xcore(
+
+For a fixed polynomial, the inner loop depends only on the initial eight
+bits of ``val``. A 256-entry lookup table can replace this loop.
+
+The same calculation can process one bit at a time. Here each of the
+``len`` bytes contains a single bit:
 
 .. code-block:: c
 
-  uint32_t crc32(uint32_t len, uint8_t *data, uint32_t init,
-                 uint32_t final_xor) {
-      uint32_t val, crc = init;
-      while( len-- ) {
-          val = (crc ^ *data++) & 0xff;
-          for(int i=0; i < 8; i++)
-              val = val & 1 ? (val>>1)^POLY : val>>1;
-          crc = val ^ crc >> 8;
-      }
-      return crc ^ final_xor;
+  uint32_t crc_bits(size_t len, const uint8_t *data, uint32_t init,
+                    uint32_t final_xor, uint32_t poly)
+  {
+    uint32_t crc = init;
+    for (size_t i = 0; i < len; i++) {
+      uint32_t feedback = (crc ^ data[i]) & 1;
+      crc >>= 1;
+      if (feedback)
+        crc ^= poly;
+    }
+    return crc ^ final_xor;
   }
 
-In the implementation above the data is consumed byte-wise but with a
-trivial transformation it could be adjusted to consume any number of bits.
-The code below assumes that the data is stored as an array of ``len``
-bytes, each of which contains a single bit, showing the computation of the CRC over
-``len`` bits:
+In this standard form, each input bit is XORed with the least significant
+bit of ``crc`` before the shift.
 
-.. code-block:: c
+XCORE CRC instructions
+----------------------
 
-  uint32_t crc32(uint32_t len, uint8_t *data, uint32_t init,
-                 uint32_t final_xor) {
-      uint32_t val, crc = init;
-      while( len-- ) {
-          val = (crc ^ *data++) & 0x1;
-          if (val)
-              crc = POLY ^ crc >> 1;
-          else
-              crc = crc >> 1;
-      }
-      return crc ^ final_xor;
-  }
-  
-Of note here is that the ``data`` is inserted at the left most end of the
-shift register, ``crc``., this is contrary to the naive implementation, which 
-is on the right(in little endian format).
+The following C function models the shift and feedback operations shared
+by the four XCORE CRC instructions:
 
-In the byte-wise version you may also find the:
+.. literalinclude:: ../../app_an02007/src/crc.c
+   :language: c
+   :start-at: uint32_t crc_xcore(
+   :end-before: uint32_t crc32_asm(
 
-.. code-block:: c
-
-  for(int i=0; i < 8; i++)
-      val = val & 1 ? (val>>1)^POLY : val>>1;
-
-replaced with:
-
-.. code-block:: c
-
-  val = precomputed_look_up_table_256(val);
-
-This is a further optimised version, as the reader might observe that the
-resulting ``val`` depends solely on the 8 bit initial ``val`` and thus can
-be precomputed.
-
-
-`xcore` CRC instructions
-------------------------
-
-Across the `xcore` ISAs there are four instructions that assist in
-calculating CRCs.
-
-* ``crc32``
-
-* ``crc8``
-
-* ``crcn``
-
-* ``crc32_inc``
-
-The implementation can be generalised by the following C code:
-
-.. code-block:: c
-
-  uint32_t crc_xcore(uint32_t crc, uint32_t data, uint32_t poly, uint32_t count){
-      for(int i=0; i<count; i++){
-        if(crc&1)
-          crc = ( ((data&1)<<31) | (crc>>1) )^poly;
-        else 
-          crc =   ((data&1)<<31) | (crc>>1)       ;
-        data >>= 1;
-      }
-      return crc;
-  }
-
-where ``data``, ``crc`` and ``poly`` from the C implementation match to ``d``, ``x``,
-and ``p`` from the assembly mnemonics.
+The operands ``d``, ``x`` and ``p`` below correspond to ``data``, ``crc``
+and ``poly`` respectively. The count gives the number of bits to process.
 
  ============= =========== ============================== =============================
   Instruction   count      Mnemonic and Arguments          Other
  ============= =========== ============================== =============================
  ``crc32``         32      ``crc32 x, d, p``
  ``crcn``          n       ``crcn  x, d, p, n``
- ``crc8``          8       ``crc8  x, e, d, p``            ``e = d << 8``
+ ``crc8``          8       ``crc8  x, e, d, p``            ``e = d >> 8``
  ``crc32_inc``     32      ``crc32_inc x, d, p, a, b``     ``a = a + b``
  ============= =========== ============================== =============================
 
-The key difference between the standard form and the XMOS instructions is
-the point of insertion into the shift register. In the XMOS implementations
-the data is inserted at the most-significant end of the shift register with the
-bit exiting on the least-significant end determining if the polynomial xor should be
-applied. In the standard form, otherwise known as the DIRECT TABLE
-ALGORITHM, the data is inserted together with the least-significant bit.
-This is shown in :numref:`poly_fig`.
-
-This difference manifests as the standard form XORing every bit of inserted
-data into the crc as it is ingested and the XMOS implementation running "32
-bits behind".
+As :numref:`poly_fig` shows, XCORE shifts each input bit into the most
+significant end of the register. The bit shifted out of the least
+significant end determines whether to XOR in the polynomial. Each input
+bit therefore reaches the feedback point 32 steps later than in the
+standard form.
 
 .. _poly_fig:
 
-.. figure:: ../images/poly_crc.*
+.. figure:: ../img/poly_crc.*
    :width: 60%
    :align: center
 
-   CRC creation
+   Input bit positions in the standard and XCORE CRC calculations
 
 Data bit ordering
 +++++++++++++++++
 
-In order to compute CRC efficiently the `xcore` CRC instructions can ingest
-many bits at a time. Upon executing a `xcore` CRC instruction the instruction
-will ingest the data from the right most bit, bit 0, until it has ingested
-the count required by the particular instruction.
-
-Bits are ingested from the right, as this matches up with the way that
-ports serialise and deserialise data. Serialisation outputs the LSB first
-and shifts right. Deserialisation shifts right and insert the new data as
-the MSB.
-
-If the bit ordering of data stored in memory or data coming from your input
-stream is different, then the BITREV and BYTEREV instructions can be used
-to alter the order. BITREV will swap all bits form left to right. BYTEREV
-swaps the byte in a word. A combination of the two can swap all bits in a
-byte.
+XCORE CRC instructions consume bit 0 first. This matches the order in
+which a buffered one-bit port serialises a word. If the input order
+differs, ``bitrev`` reverses all bits in a word and ``byterev`` reverses
+the order of the bytes. Combining them reverses the bits within each byte
+while preserving byte order.
 
 Polynomial representation
 +++++++++++++++++++++++++
 
-The `xcore` CRC instructions use a reversed representation of the polynomial.
-This means that the bit field representing the polynomial will have its
-highest order powers of x in the least significant bits, i.e. to the right.
-The left most bit of the bit field represents the x^0 term, the right most
-represents x^31 and x^32 is implicitly one. We discuss polynomials of less
-than 32 bits in :ref:`crc_short`.
+XCORE CRC instructions use the reflected polynomial. For a 32-bit CRC,
+bit 31 represents x^0, bit 0 represents x^31 and x^32 is implicit.
+For narrower CRCs, see :ref:`crc_short`.
 
 Example - Ethernet
 ------------------
 
-The Ethernet 801.22 standard specifies how the CRC, or Frame Check
-Sequence, should be calculated. In summary, the first 32 bits ingested
-following the preamble should be inverted, this is equivalent to the initial
-value of the CRC being set to 0xffffffff. The remaining data should be
-ingested as normal, finally, the final xor should be 0xffffffff.
-
-Therefore, the CRC for an ethernet frame would be computed by the following:
+IEEE 802.3 defines the Ethernet frame check sequence (FCS). Calculate
+the CRC from the destination address through the end of the data,
+including any padding. Exclude the preamble, start frame delimiter and
+FCS itself. The reflected polynomial is ``0xedb88320``. The initial
+value and final XOR are both ``0xffffffff``.
 
 .. code-block:: c
 
-  uint8_t data[];
-  uint32_t ethernet_crc = 
-    crc32(sizeof(data), data, 0xffffffff, 0xffffffff);
+  uint32_t ethernet_crc =
+    crc32_ref(len, data, 0xffffffff, 0xffffffff, 0xedb88320);
 
-The returned value `ethernet_crc` would be appended to the frame in the
-case of a ethernet transmitter and in the case of a receiver could be
-compared to the received FCS.
+The transmitter appends the FCS to the frame. The following pseudocode
+assumes a whole number of 32-bit words. Invert the first word for the
+CRC calculation only and send the original data unchanged.
 
-In order to implement this efficiently with the XMOS instruction set a few
-optimisations may be incorporated. Below is the pseudo assembly for
-implementing a ethernet transmit using the XMOS CRC instruction set. Data
-needs to be fetched from somewhere, i.e. input from a channel or loaded
-from memory, then ingested into the CRC. After all data has been
-transmitted the FCS is complete and need to be transmitted also.
-
-.. code-block:: c
+.. code-block:: text
 
   set crc, 0
 
-  fetch data              // get the data 
-  crc32 crc, ~data, poly  // ingest the first word inverted
-  out data                // output the data 
+  fetch data
+  crc32 crc, ~data, poly
+  out data
 
-  data_loop:
-    fetch data            // get the data 
-    crc32 crc, data, poly // ingest the data
-    out data              // output the data 
-    bu loop               // loop
+  for each remaining word:
+    fetch data
+    crc32 crc, data, poly
+    out data
 
-  crc32 crc, ~0, poly     // finalise the crc
-  out crc                 // output the crc 
+  crc32 crc, ~0, poly
+  out crc
 
+The last ``crc32`` combines the 32 zero bits and final XOR in one step.
+Use ``mkmsk`` to generate ``0xffffffff``. The first ``crc32`` starts
+with a zero register, so its result is simply the inverted first word.
+Replace the initialisation and first CRC step with ``not crc, data``
+after fetching that word.
 
-Conveniently the finalisation of the crc is a single crc32 of ``0xffffffff``
-which can be made with a MKMSK instruction.
-
-As an optimisation we can remove the initialisation of the crc register to
-zero and the first crc32 instruction. As the first crc is always with zero,
-we can simply replace it with a NOT instruction:
-
-.. code-block:: c
-
-  fetch data              // get the data 
-  not crc, data           // init to data inverted
-  out data                // output the data 
-
-  data_loop:
-    fetch data            // get the data 
-    crc32 crc, data, poly // ingest the data
-    out data              // output the data 
-    bu loop               // loop
-
-  crc32 crc, ~0, poly     // finalise the crc
-  out crc                 // output the crc 
-
-Here is the optimised XMOS pseudo assembly for implementing a ethernet
-receiver using the XMOS CRC instruction set. In the receive case the crc is
-initialised to a magic number such that the resulting correct data sequence
-will produce a ``0xffffffff`` output crc. Such an output is trivial to branch
-against.
+The receiver can instead process the whole frame, including the FCS.
+Choose a starting value that produces ``0xffffffff`` when one zero word
+is processed. For this 32-bit polynomial the example uses ``crc32_rev``
+to work backwards from that value:
 
 .. code-block:: c
 
-  crc = magic             // initialise the crc to a magic number
+  uint32_t crc = crc32_rev(UINT32_MAX, 0, ETHERNET_POLY);
 
-  data_loop:
-    input data            // get the data
-    crc32 crc, data, poly // ingest the data including the FCS
+With this starting value, a valid frame leaves ``0xffffffff`` in the
+register immediately after the FCS. A separate finalisation step is
+unnecessary:
 
-  //check that crc is 0xffffffff
+.. code-block:: text
 
+  for each word including the FCS:
+    input data
+    crc32 crc, data, poly
 
-The magic number can be computed by running the crc in reverse with the
-data required to make the crc be as if it were initialised to the
-``initial_crc`` . This is achieved by running:
-
-.. code-block:: c
-
-  uint32_t make_magic_number(uint32_t poly)
-  {
-    uint32_t data[2] = {0, ~0};
-    uint32_t crc = 0;
-    for (int i = ARRAY_SIZE(data) - 1; i > 0; i--)
-      crc = crc32_rev(data[i], crc, poly);
-    return crc;
-  }
-
-This allows the CRC to be computed such that at the end of the ingestion of
-all the data the crc, in correct, should be in the state of
-``final_xor_value``.
+  check crc == 0xffffffff
 
 .. _crc_short:
 
 Computing the CRC with a polynomial that is shorter than 32 bits
 ----------------------------------------------------------------
 
-Using the `XMOS` CRC instructions any length of polynomial up to 32 can be
-implemented. To achieve an M-bit CRC
+For an M-bit CRC, put the reflected polynomial in the low M bits of the
+polynomial register. Bit M-1 is set and the upper 32-M bits are zero.
+For example, the 7-bit polynomial x^7 + x^3 + 1 is ``0x09`` in forward
+order and ``0x48`` when reflected over seven bits.
 
-* Set the polynomial register to the reversed representation of the desired
-  polynomial. i.e. for the 7 bit poly x^7 + x^3 + 1 the forward representation 
-  is 0x9, the reversed representation is 0x48. Note that for an M-bit CRC
-  bit M-1 must be '1' and the M most-significant bits are '0'.
+The shift register is still 32 bits wide. Start it at zero and XOR the
+initial value into the first M bits of the input, least significant bit
+first. Finish with one 32-bit word containing the final XOR value. If the
+message is shorter than M bits, XOR the unused initial bits into the low
+bits of this final word. This avoids reading past the end of the message
+or padding it with extra data bytes.
 
-* Apply the ``initial_crc`` value, M-bits, to the initial M-bits of the data by 
-  preforming an XOR between them.
+.. literalinclude:: ../../app_an02007/src/crc.c
+   :language: c
+   :start-at: static uint32_t crc_short(
+   :end-before: void test_n_bit_poly(
 
-* Ingest the data as normal using any of the CRC instructions.
+Example - USB data packets
+--------------------------
 
-* Ingest a final 32 zeros with the ``final_xor`` value XORed onto it to finish 
-  the CRC.
+USB data packets use CRC-16/USB over the payload only, excluding the
+packet identifier (PID). The polynomial is ``0x8005`` (reflected:
+``0xa001``). The standard initial value and final XOR are both ``0xffff``.
 
-An illustration of this can be seen in the ``test_n_bit_poly()`` function in the 
-source code.
+For a fixed polynomial and initial value, we can precompute the starting
+register value instead of modifying the input. Choose the value that
+produces the standard initial value after ingesting 32 zero bits. For USB,
+``crc32_asm(0xf335, 0, 0xa001)`` gives ``0xffff``. This accounts for the
+32-bit delay even for a zero-length or one-byte payload.
 
-.. code-block:: c
+.. literalinclude:: ../../app_an02007/src/crc.c
+   :language: c
+   :start-at: static uint16_t usb_crc16_raw(
+   :end-before: static void test_usb_crc16(
 
-    //First XOR in the initial CRC into the data 
-    for(int len=0;len < poly_len; len +=8){
-      data[len/8] = (init ^ data[len/8]);
-      init >>= 8;
-    }
+The final zero word is an input to the CRC instruction only. Transmit the
+16-bit result low byte first. An empty payload gives ``0x0000`` and the
+nine ASCII bytes ``123456789`` give ``0xb4c8`` (bytes ``c8 b4``).
 
-    //Then perform the data ingestion as normal
-    uint32_t xmos_crc = 0;
-    for(int i=0;i<sizeof(data);i++){
-      //crc8_asm consumes one byte at a time
-      xmos_crc = crc8_asm(xmos_crc, data[i], poly); 
-    }
+On receive, include both CRC bytes in wire order after the payload.
+Exclude the PID as before. For a valid packet, ``usb_crc16_raw`` returns
+the residue ``0xb001`` after the zero word, **before** the final XOR.
+Calling ``usb_crc16`` on the same bytes would give ``0x4ffe`` instead.
 
-    //Finally, ingest 32 zeros with the final_xor included.
-    xmos_crc = crc32_asm(xmos_crc, final_xor, poly);
-
+For example, in a SETUP transaction the CRC-16/USB check covers the
+eight setup bytes and their two CRC bytes in the DATA0 packet. The
+SETUP token itself uses CRC-5.
 
 Computing the CRC by ingesting fewer than 32 bits at a time
 -----------------------------------------------------------
 
-The `xcore` instruction set makes this very easy, ``crcn`` ingests ``n`` bits at a 
-time, up to 32. Alternatively, data can be ingested and shifted bytewise by
-using the ``crc8`` instruction.
+Use ``crcn`` to process the low ``n`` bits of a word, up to 32 bits.
+For example, if three bytes remain after the last complete word, process
+24 bits before finalising the CRC. Processing a padded 32-bit word would
+include an extra byte in the message. Alternatively, use ``crc8`` once
+per remaining byte.
 
 
 Helpful links
 -------------
 
-* *CRC Calculator* https://crccalc.com
+* `CRC calculator <https://crccalc.com>`_
 
-* *CRC pages on Wikipedia* http://en.wikipedia.org/wiki/Cyclic_redundancy_check
-
+* `CRC-16/USB parameters and check value <https://pycrc.org/models.html#crc-16-usb>`_
