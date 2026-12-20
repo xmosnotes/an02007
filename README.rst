@@ -7,7 +7,7 @@ AN02007: Calculating Cyclic Redundancy Checks (CRC) on XCORE
 :vendor: XMOS
 :version: 1.1.0
 :scope: Example
-:description: Calculate CRCs on XCORE for Ethernet frames and USB data packets
+:description: Calculating CRCs on XCORE
 :category: General purpose
 :keywords: Ethernet, USB
 :hardware: XK-EVK-XU316
@@ -22,7 +22,7 @@ value and final step can differ from a conventional software CRC.
 
 The example in ``app_an02007/src/crc.c`` models the instructions in C and
 compares the results with a reference implementation. It runs on the
-XK-EVK-XU316 or in the simulator without an Ethernet or USB connection.
+XK-EVK-XU316 or in the simulator. 
 
 ********
 Features
@@ -42,7 +42,7 @@ Known issues
 Development repo
 ****************
 
-* `AN02007 <https://github.com/xmosnotes/an02007>`_ (XMOS access required).
+* `AN02007 <https://www.github.com/xmosnotes/an02007>`_ (https://www.github.com/xmosnotes/an02007)
 
 **************
 Required tools
@@ -66,4 +66,5 @@ Related application notes
 Support
 *******
 
-See the `XMOS support website <https://www.xmos.com/support>`_.
+This package is supported by XMOS Ltd. Issues can be raised against the software at
+`www.xmos.com/support <https://www.xmos.com/support>`_ or using GitHub `issues <https://github.com/xmosnotes/an02007/issues>`_.
