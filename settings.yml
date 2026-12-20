@@ -10,7 +10,7 @@ documentation:
   exclude_patterns_path: doc/exclude-patterns.inc
   root_doc: doc/rst/an02007.rst
   # The development repository requires XMOS access.
-  linkcheck_ignore_regex: ['^https://github\.com/xmosnotes/an02007/?$']
+  linkcheck_ignore_regex: ['^https://(?:www\.)?github\.com/xmosnotes/an02007(?:/.*)?$']
   cognidox_part_number: XM-015153-AN
   pdfs:
     doc/rst/an02007.rst:
