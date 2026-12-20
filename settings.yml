@@ -1,14 +1,16 @@
 # This file relates to internal XMOS infrastructure and should be ignored by external users
 
-an_number: AN02007
+an_number: an02007
+an_number_upper: AN02007
 project: '{{an_number}}'
-title: '{{an_number}}: Calculating Cyclic Redundancy Checks (CRC) on xcore'
+title: '{{an_number_upper}}: Calculating Cyclic Redundancy Checks (CRC) on XCORE'
 version: 1.1.0
 
 documentation:
-  exclude_patterns_path: doc/exclude_patterns.inc
+  exclude_patterns_path: doc/exclude-patterns.inc
   root_doc: doc/rst/an02007.rst
-  linkcheck_ignore_regex: ['.*an02007.*']
+  # The development repository requires XMOS access.
+  linkcheck_ignore_regex: ['^https://github\.com/xmosnotes/an02007/?$']
   cognidox_part_number: XM-015153-AN
   pdfs:
     doc/rst/an02007.rst:

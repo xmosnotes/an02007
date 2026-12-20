@@ -1,10 +1,12 @@
-AN02007 Change log
+an02007 change log
 ==================
 
 UNRELEASED
 ----------
 
   * ADDED:  USB data packet CRC16 example, including zero-length payloads
+  * CHANGED:  Updated the application note layout and build pipeline
+  * REMOVED:  Obsolete macOS executable from the example package
   * FIXED:  CRC input bit position, ``crc8`` shift direction and polynomial alignment
   * FIXED:  Short CRC example handles messages shorter than the CRC width
     and uses the polynomial column of the test table
@@ -19,3 +21,4 @@ UNRELEASED
 -----
 
   * Initial release
+

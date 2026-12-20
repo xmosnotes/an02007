@@ -1,12 +1,12 @@
 // This file relates to internal XMOS infrastructure and should be ignored by external users
 
-@Library('xmos_jenkins_shared_library@v0.39.0') _
+@Library('xmos_jenkins_shared_library@v0.57.0') _
 
 getApproval()
 pipeline {
-    agent {
-        label 'documentation'
-    }
+
+    agent none
+
     parameters {
         string(
             name: 'TOOLS_VERSION',
@@ -15,8 +15,13 @@ pipeline {
         )
         string(
             name: 'XMOSDOC_VERSION',
-            defaultValue: 'v7.3.0',
+            defaultValue: 'v8.1.2',
             description: 'xmosdoc version'
+        )
+        string(
+            name: 'INFR_APPS_VERSION',
+            defaultValue: 'v4.0.0',
+            description: 'The infr_apps version'
         )
     }
 
@@ -27,52 +32,75 @@ pipeline {
     }
 
     stages {
-        stage('Checkout') {
-            steps{
+        stage('🏗️ Build and test') {
+            agent {
+                label "documentation"
+            }
 
-                println "Stage running on ${env.NODE_NAME}"
+            stages {
+                stage('Checkout') {
+                    steps {
+                        println "Stage running on ${env.NODE_NAME}"
 
-                script {
-                    def (server, user, repo) = extractFromScmUrl()
-                    env.REPO_NAME = repo
+                        script {
+                            def (server, user, repo) = extractFromScmUrl()
+                            env.REPO_NAME = repo
+                        }
+
+                        dir(REPO_NAME) {
+                            checkoutScmShallow()
+                        }
+                    }
                 }
 
-                dir(REPO_NAME)
-                {
-                    checkoutScmShallow()
+                stage('Code build') {
+                    steps {
+                        dir(REPO_NAME) {
+                            xcoreBuild(toolsVersion: params.TOOLS_VERSION)
+                        }
+                    }
+                }
+
+                stage('Repo checks') {
+                    steps {
+                        warnError("Repo checks failed") {
+                            runRepoChecks(
+                                repo_dir: "${WORKSPACE}/${REPO_NAME}",
+                                tools_version: params.TOOLS_VERSION,
+                                infr_apps_version: params.INFR_APPS_VERSION
+                            )
+                        }
+                    }
+                }
+
+                stage('Doc build') {
+                    steps {
+                        dir(REPO_NAME) {
+                            buildDocs(xmosdocVersion: params.XMOSDOC_VERSION)
+                        }
+                    }
+                }
+
+                stage("Archive sandbox") {
+                    steps {
+                        archiveSandbox(REPO_NAME)
+                    }
+                }
+            } // stages
+            post {
+                cleanup {
+                    xcoreCleanSandbox()
                 }
             }
-        }
+        } // stage 'Build and test'
 
-        stage('Code build') {
-            steps{
-                dir(REPO_NAME) {
-                    xcoreBuild()
-                }
+        stage('🚀 Release') {
+            when {
+                expression { triggerRelease.isReleasable() }
             }
-        }
-
-        stage('Doc build') {
             steps {
-                dir(REPO_NAME) {
-                    buildDocs()
-                }
+                triggerRelease()
             }
         }
-
-        stage("Archive sandbox") {
-            steps
-            {
-                archiveSandbox(REPO_NAME)
-            }
-        }
-
     } // stages
-    post
-    {
-        cleanup
-        {
-             xcoreCleanSandbox()
-        }
-    }
 } // pipeline

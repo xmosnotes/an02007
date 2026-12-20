@@ -6,7 +6,7 @@ set(APP_HW_TARGET          XK-EVK-XU316)
 
 set(APP_DEPENDENT_MODULES  "")
 
-set(APP_COMPILER_FLAGS     -report)
+set(APP_COMPILER_FLAGS     -report -g)
 
 set(APP_INCLUDES           src/)
 
