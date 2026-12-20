@@ -77,9 +77,8 @@ bytes, each of which contains a single bit, showing the computation of the CRC o
       return crc ^ final_xor;
   }
   
-Of note here is that the ``data`` is inserted at the left most end of the
-shift register, ``crc``., this is contrary to the naive implementation, which 
-is on the right(in little endian format).
+In this standard form, each input bit is XORed with the least significant
+bit of ``crc`` before the shift.
 
 In the byte-wise version you may also find the:
 
@@ -136,7 +135,7 @@ and ``p`` from the assembly mnemonics.
  ============= =========== ============================== =============================
  ``crc32``         32      ``crc32 x, d, p``
  ``crcn``          n       ``crcn  x, d, p, n``
- ``crc8``          8       ``crc8  x, e, d, p``            ``e = d << 8``
+ ``crc8``          8       ``crc8  x, e, d, p``            ``e = d >> 8``
  ``crc32_inc``     32      ``crc32_inc x, d, p, a, b``     ``a = a + b``
  ============= =========== ============================== =============================
 
@@ -298,43 +297,44 @@ all the data the crc, in correct, should be in the state of
 Computing the CRC with a polynomial that is shorter than 32 bits
 ----------------------------------------------------------------
 
-Using the `XMOS` CRC instructions any length of polynomial up to 32 can be
-implemented. To achieve an M-bit CRC
+For an M-bit CRC, put the reflected polynomial in the low M bits of the
+polynomial register. Bit M-1 is set and the upper 32-M bits are zero.
+For example, the 7-bit polynomial x^7 + x^3 + 1 is ``0x09`` in forward
+order and ``0x48`` when reflected over seven bits.
 
-* Set the polynomial register to the reversed representation of the desired
-  polynomial. i.e. for the 7 bit poly x^7 + x^3 + 1 the forward representation 
-  is 0x9, the reversed representation is 0x48. Note that for an M-bit CRC
-  bit M-1 must be '1' and the M most-significant bits are '0'.
+The shift register is still 32 bits wide. Start it at zero and XOR the
+initial value into the first M bits of the input, least significant bit
+first. Finish with one 32-bit word containing the final XOR value. If the
+message is shorter than M bits, XOR the unused initial bits into the low
+bits of this final word. This avoids reading past the end of the message
+or padding it with extra data bytes.
 
-* Apply the ``initial_crc`` value, M-bits, to the initial M-bits of the data by 
-  preforming an XOR between them.
+.. literalinclude:: ../../app_an02007/src/crc.c
+   :language: c
+   :start-at: static uint32_t crc_short(
+   :end-before: void test_n_bit_poly(
 
-* Ingest the data as normal using any of the CRC instructions.
+Example - USB data packets
+--------------------------
 
-* Ingest a final 32 zeros with the ``final_xor`` value XORed onto it to finish 
-  the CRC.
+USB data packets use CRC-16/USB over the payload only, excluding the
+packet identifier (PID). The polynomial is ``0x8005`` (reflected:
+``0xa001``). The standard initial value and final XOR are both ``0xffff``.
 
-An illustration of this can be seen in the ``test_n_bit_poly()`` function in the 
-source code.
+For a fixed polynomial and initial value, we can precompute the starting
+register value instead of modifying the input. Choose the value that
+produces the standard initial value after ingesting 32 zero bits. For USB,
+``crc32_asm(0xf335, 0, 0xa001)`` gives ``0xffff``. This accounts for the
+32-bit delay even for a zero-length or one-byte payload.
 
-.. code-block:: c
+.. literalinclude:: ../../app_an02007/src/crc.c
+   :language: c
+   :start-at: static uint16_t usb_crc16(
+   :end-before: static void test_usb_crc16(
 
-    //First XOR in the initial CRC into the data 
-    for(int len=0;len < poly_len; len +=8){
-      data[len/8] = (init ^ data[len/8]);
-      init >>= 8;
-    }
-
-    //Then perform the data ingestion as normal
-    uint32_t xmos_crc = 0;
-    for(int i=0;i<sizeof(data);i++){
-      //crc8_asm consumes one byte at a time
-      xmos_crc = crc8_asm(xmos_crc, data[i], poly); 
-    }
-
-    //Finally, ingest 32 zeros with the final_xor included.
-    xmos_crc = crc32_asm(xmos_crc, final_xor, poly);
-
+The final zero word is an input to the CRC instruction only. Transmit the
+16-bit result low byte first. An empty payload gives ``0x0000`` and the
+nine ASCII bytes ``123456789`` give ``0xb4c8`` (bytes ``c8 b4``).
 
 Computing the CRC by ingesting fewer than 32 bits at a time
 -----------------------------------------------------------
@@ -350,4 +350,3 @@ Helpful links
 * *CRC Calculator* https://crccalc.com
 
 * *CRC pages on Wikipedia* http://en.wikipedia.org/wiki/Cyclic_redundancy_check
-

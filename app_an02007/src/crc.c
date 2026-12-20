@@ -10,8 +10,8 @@ static const uint32_t n_bit_tests[][2] = {
   {3, 0x6}, //CRC-3-GSM
   {4, 0xc}, //CRC-4-ITU
   {5, 0x12}, //CRC-5-EPC
-  {5, 0x15}, //CRC-5-USB
-  {5, 0x14}, //CRC-5-ITU
+  {5, 0x15}, //CRC-5-ITU
+  {5, 0x14}, //CRC-5-USB
   {6, 0x39}, //CRC-6-CDMA2000-A
   {6, 0x38}, //CRC-6-CDMA2000-B
   {6, 0x26}, //CRC-6-DARC
@@ -32,7 +32,8 @@ static const uint32_t n_bit_tests[][2] = {
   {10, 0x26f}, //CRC-10-CDMA2000
   {10, 0x2ba}, //CRC-10-GSM
   {11, 0x50e}, //CRC-11
-  {12, 0xf01} //CRC-12
+  {12, 0xf01}, //CRC-12
+  {16, 0xa001} //CRC-16-USB
 };
 
 uint32_t bitrev(uint32_t x) {
@@ -123,10 +124,6 @@ void check_magic_number(uint32_t poly, uint32_t magic)
 #define ETHERNET_INITIAL_VALUE 0xffffffff
 #define ETHERNET_FINAL_XOR 0xffffffff
 
-#define USB_POLY 0x14
-#define USB_INITIAL_VALUE 0x1f
-#define USB_FINAL_XOR 0x1f
-
 void test_ethernet_rx(){
 
   const unsigned int length = 20;
@@ -199,51 +196,69 @@ void test_crcn(){
   }
 }
 
+static uint32_t crc_short(const uint8_t *data, size_t len, uint32_t init,
+                          uint32_t final_xor, uint32_t poly)
+{
+  uint32_t crc = 0;
+  for (size_t i = 0; i < len; i++) {
+    crc = crc8_asm(crc, data[i] ^ (init & 0xff), poly);
+    init >>= 8;
+  }
+  // Include any initial bits left over when the message is shorter than the CRC.
+  return crc32_asm(crc, init ^ final_xor, poly);
+}
+
 void test_n_bit_poly(){
 
   for(int idx=0;idx< sizeof(n_bit_tests) / sizeof(n_bit_tests[0]); idx++){
 
-    uint32_t poly = n_bit_tests[idx][0];
+    uint32_t poly = n_bit_tests[idx][1];
     uint32_t poly_len = n_bit_tests[idx][0];
 
-    const unsigned int length = 4*12;
-    uint8_t data[length];
-    for (int i=0;i<length;i++)
+    uint8_t data[48];
+    for (size_t i=0;i<sizeof(data);i++)
       data[i] = rand();
     
     uint32_t mask = (1<<(poly_len)) - 1;
     uint32_t init = rand()&mask;
     uint32_t final_xor = rand()&mask;
 
-    uint32_t spec_crc = crc32_ref(sizeof(data), data,  init, final_xor, poly);
-
-    //Using the CRC32 instruction
-
-    //First XOR in the initial CRC into the data 
-    for(int len=0;len < poly_len; len +=8){
-      data[len/8] = (init ^ data[len/8]);
-      init >>= 8;
+    const size_t lengths[] = {0, 1, sizeof(data)};
+    for (size_t i = 0; i < ARRAY_SIZE(lengths); i++) {
+      size_t len = lengths[i];
+      uint32_t spec_crc = crc32_ref(len, data, init, final_xor, poly);
+      assert(crc_short(data, len, init, final_xor, poly) == spec_crc);
     }
-
-    //Then perform the data ingestion as normal
-    uint32_t xmos_crc = 0;
-    for(int i=0;i<sizeof(data);i++){
-      //crc8_asm consumes one byte at a time
-      xmos_crc = crc8_asm(xmos_crc, data[i], poly); 
-    }
-
-    //Finally, ingest 32 zeros with the final_xor included.
-    xmos_crc = crc32_asm(xmos_crc, final_xor, poly);
-
-    assert(spec_crc == xmos_crc);
   }
 }
 
+static uint16_t usb_crc16(const uint8_t *payload, size_t len)
+{
+  const uint32_t poly = 0xa001;
+  uint32_t crc = 0xf335;
+  for (size_t i = 0; i < len; i++)
+    crc = crc8_asm(crc, payload[i], poly);
+  return crc32_asm(crc, 0, poly) ^ 0xffff;
+}
 
+static void test_usb_crc16(void)
+{
+  const uint8_t check[] = "123456789";
+  assert(usb_crc16(check, sizeof(check) - 1) == 0xb4c8);
+  assert(usb_crc16(NULL, 0) == 0);
 
+  uint8_t payload[64];
+  for (size_t i = 0; i < sizeof(payload); i++)
+    payload[i] = i;
+  for (size_t len = 0; len <= sizeof(payload); len++) {
+    uint32_t expected = crc32_ref(len, payload, 0xffff, 0xffff, 0xa001);
+    assert(usb_crc16(payload, len) == expected);
+  }
+}
 
 int main(){
   srand ( time(NULL) );
+  test_usb_crc16();
   for(int i=0;i<16;i++){
     test_crcn();
     test_n_bit_poly();
