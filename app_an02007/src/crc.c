@@ -218,13 +218,18 @@ void test_n_bit_poly(void)
   }
 }
 
-static uint16_t usb_crc16(const uint8_t *payload, size_t len)
+static uint16_t usb_crc16_raw(const uint8_t *data, size_t len)
 {
   const uint32_t poly = 0xa001;
   uint32_t crc = 0xf335;
   for (size_t i = 0; i < len; i++)
-    crc = crc8_asm(crc, payload[i], poly);
-  return crc32_asm(crc, 0, poly) ^ 0xffff;
+    crc = crc8_asm(crc, data[i], poly);
+  return crc32_asm(crc, 0, poly);
+}
+
+static uint16_t usb_crc16(const uint8_t *payload, size_t len)
+{
+  return usb_crc16_raw(payload, len) ^ 0xffff;
 }
 
 static void test_usb_crc16(void)
@@ -233,12 +238,18 @@ static void test_usb_crc16(void)
   assert(usb_crc16(check, sizeof(check) - 1) == 0xb4c8);
   assert(usb_crc16(NULL, 0) == 0);
 
-  uint8_t payload[64];
-  for (size_t i = 0; i < sizeof(payload); i++)
-    payload[i] = i;
-  for (size_t len = 0; len <= sizeof(payload); len++) {
-    uint32_t expected = crc32_ref(len, payload, 0xffff, 0xffff, 0xa001);
-    assert(usb_crc16(payload, len) == expected);
+  uint8_t packet[64 + 2]; // Payload followed by the two CRC bytes.
+  for (size_t len = 0; len <= sizeof(packet) - 2; len++) {
+    for (size_t i = 0; i < len; i++)
+      packet[i] = i;
+    uint32_t expected = crc32_ref(len, packet, 0xffff, 0xffff, 0xa001);
+    assert(usb_crc16(packet, len) == expected);
+
+    packet[len] = expected & 0xff;
+    packet[len + 1] = expected >> 8;
+    assert(usb_crc16_raw(packet, len + 2) == 0xb001);
+    packet[len] ^= 1;
+    assert(usb_crc16_raw(packet, len + 2) != 0xb001);
   }
 }
 

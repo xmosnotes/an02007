@@ -232,12 +232,21 @@ produces the standard initial value after ingesting 32 zero bits. For USB,
 
 .. literalinclude:: ../../app_an02007/src/crc.c
    :language: c
-   :start-at: static uint16_t usb_crc16(
+   :start-at: static uint16_t usb_crc16_raw(
    :end-before: static void test_usb_crc16(
 
 The final zero word is an input to the CRC instruction only. Transmit the
 16-bit result low byte first. An empty payload gives ``0x0000`` and the
 nine ASCII bytes ``123456789`` give ``0xb4c8`` (bytes ``c8 b4``).
+
+On receive, include both CRC bytes in wire order after the payload.
+Exclude the PID as before. For a valid packet, ``usb_crc16_raw`` returns
+the residue ``0xb001`` after the zero word, **before** the final XOR.
+Calling ``usb_crc16`` on the same bytes would give ``0x4ffe`` instead.
+
+For example, in a SETUP transaction the CRC-16/USB check covers the
+eight setup bytes and their two CRC bytes in the DATA0 packet. The
+SETUP token itself uses CRC-5.
 
 Computing the CRC by ingesting fewer than 32 bits at a time
 -----------------------------------------------------------

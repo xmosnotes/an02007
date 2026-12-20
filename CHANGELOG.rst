@@ -4,7 +4,7 @@ an02007 change log
 UNRELEASED
 ----------
 
-  * ADDED:  USB data packet CRC16 example, including zero-length payloads
+  * ADDED:  CRC-16/USB generation and receive checks, including empty payloads
   * CHANGED:  Updated the application note layout and build pipeline
   * REMOVED:  Obsolete macOS executable from the example package
   * FIXED:  CRC input bit position, ``crc8`` shift direction and polynomial alignment
